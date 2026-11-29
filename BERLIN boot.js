@@ -2,7 +2,7 @@
    file:// (offline zip) fetch is blocked, so it loads the same data from BERLIN data.js. Then it runs BERLIN app.js. */
 (function () {
   "use strict";
-  var DATAV = "18bfda3abce4", APPV = "ce196fab5ff5";
+  var DATAV = "f9df462d16a7", APPV = "0831eca145c4";
   var box = document.getElementById("berlin-boot");
   function fail(msg) {
     var d = document.createElement("div");
