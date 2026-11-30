@@ -2,7 +2,7 @@
    Same-origin GET requests: cache first, network fallback; page navigations: network first, cached copy offline.
    Cross-origin requests (map tiles) are not intercepted. No push, no background sync, no notifications. */
 "use strict";
-var CACHE = "berlin-map-f9df462d16a7-0831eca1";
+var CACHE = "berlin-map-72a552096981-638a7bd8";
 var PRECACHE = [
  "BERLIN%20vendor-leaflet.js?v=db49d009c8",
  "BERLIN%20vendor-awesome-markers.js?v=8b0382d98e",
@@ -16,11 +16,11 @@ var PRECACHE = [
  "BERLIN%20vendor-awesome-rotate.css?v=35aaa393c0",
  "BERLIN%20vendor-fullscreen.css?v=8c5a942008",
  "BERLIN%20vendor-minimap.css?v=17f3ff10a5",
- "BERLIN%20app.css?v=ae8307efc9",
- "BERLIN%20boot.js?v=e49d4c4c45",
- "BERLIN%20app.js?v=0831eca145c4",
- "BERLIN%20data.json?v=f9df462d16a7",
- "BERLIN%20data.js?v=f9df462d16a7",
+ "BERLIN%20app.css?v=95601c2f72",
+ "BERLIN%20boot.js?v=c0d3b8cfe3",
+ "BERLIN%20app.js?v=638a7bd82081",
+ "BERLIN%20data.json?v=72a552096981",
+ "BERLIN%20data.js?v=72a552096981",
  "BERLIN%20vendor-fa-solid-900.woff2",
  "BERLIN%20vendor-leaflet-layers.png",
  "BERLIN%20vendor-leaflet-layers-2x.png",

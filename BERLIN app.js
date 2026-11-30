@@ -61,7 +61,7 @@
     close.type = "button"; close.textContent = "Close \u2715"; close.setAttribute("aria-label", "Close layer menu");
     this._section.insertBefore(close, this._section.firstChild);
     L.DomEvent.on(close, "click", function (e) { L.DomEvent.stop(e); self.collapse(); link.focus(); });
-    // Any tap/click on the map area (tiles, pins, neighbourhood fills) closes the open list.
+    // Any tap/click on the map area (tiles, incidents, neighbourhood fills) closes the open list.
     var hook = function () {
       if (!self._map || self._berlinHooked) return;
       self._berlinHooked = true;
@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var d = document.createElement("div");
   d.setAttribute("role", "alert");
   d.style.cssText = "background:#b00020;color:#fff;padding:8px 12px;font:14px sans-serif";
-  d.textContent = "Some map layers or pin details did not load (a data file is missing next to the page).";
+  d.textContent = "Some map layers or incident details did not load (a data file is missing next to the page).";
   document.body.insertBefore(d, document.body.firstChild);
 });
 ;
@@ -1571,9 +1571,6 @@ document.addEventListener("DOMContentLoaded", function () {
             geo_json_ba6d8b8dc355403091526c52d72e9a41.addTo(feature_group_b704b6bddfd1c167b352745a9191cecd);
         
     
-            feature_group_b704b6bddfd1c167b352745a9191cecd.addTo(map_48f0769d618c5b3669fcdd5c4e0dca28);
-        
-    
             var feature_group_0b575151779c2cdce3df74479b422537 = L.featureGroup(
                 {
 }
@@ -1664,38 +1661,50 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         
     
-            var feature_group_0928a8356353bdf28b43a5c90e9dc90d = L.featureGroup(
+            var feature_group_a95555f0f73c3530776c4b112e8f6236 = L.featureGroup(
                 {
 }
             );
         
     
-        function geo_json_d1e6e9655c39ddd04bdc7d092e8a1004_styler(feature) {
-            return BERLIN_DATA.st("geo_json_d1e6e9655c39ddd04bdc7d092e8a1004", feature.id);
+            var circle_0928a8356353bdf28b43a5c90e9dc90d = L.circle(
+                [52.4519, 13.2702],
+                {"bubblingMouseEvents": true, "color": "#c05621", "dashArray": "6 4", "dashOffset": null, "fill": true, "fillColor": "#c05621", "fillOpacity": 0.06, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3220.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_a95555f0f73c3530776c4b112e8f6236);
+        
+    
+            var feature_group_69fa3ac2fa0fdf9fddd9f52b5a489abe = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_b7a6bd56c8b05ff82474dffcdde73183_styler(feature) {
+            return BERLIN_DATA.st("geo_json_b7a6bd56c8b05ff82474dffcdde73183", feature.id);
         }
 
-        function geo_json_d1e6e9655c39ddd04bdc7d092e8a1004_onEachFeature(feature, layer) {
+        function geo_json_b7a6bd56c8b05ff82474dffcdde73183_onEachFeature(feature, layer) {
 
             layer.on({
             });
         };
-        var geo_json_d1e6e9655c39ddd04bdc7d092e8a1004 = L.geoJson(null, {
-                onEachFeature: geo_json_d1e6e9655c39ddd04bdc7d092e8a1004_onEachFeature,
+        var geo_json_b7a6bd56c8b05ff82474dffcdde73183 = L.geoJson(null, {
+                onEachFeature: geo_json_b7a6bd56c8b05ff82474dffcdde73183_onEachFeature,
             
-                style: geo_json_d1e6e9655c39ddd04bdc7d092e8a1004_styler,
+                style: geo_json_b7a6bd56c8b05ff82474dffcdde73183_styler,
             ...{
 }
         });
 
-        function geo_json_d1e6e9655c39ddd04bdc7d092e8a1004_add (data) {
-            geo_json_d1e6e9655c39ddd04bdc7d092e8a1004
+        function geo_json_b7a6bd56c8b05ff82474dffcdde73183_add (data) {
+            geo_json_b7a6bd56c8b05ff82474dffcdde73183
                 .addData(data);
         }
-            geo_json_d1e6e9655c39ddd04bdc7d092e8a1004_add(BERLIN_DATA.fc("geo_json_d1e6e9655c39ddd04bdc7d092e8a1004"));
+            geo_json_b7a6bd56c8b05ff82474dffcdde73183_add(BERLIN_DATA.fc("geo_json_b7a6bd56c8b05ff82474dffcdde73183"));
 
         
     
-    geo_json_d1e6e9655c39ddd04bdc7d092e8a1004.bindTooltip(
+    geo_json_b7a6bd56c8b05ff82474dffcdde73183.bindTooltip(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -1730,7 +1739,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
                      
     
-    geo_json_d1e6e9655c39ddd04bdc7d092e8a1004.bindPopup(
+    geo_json_b7a6bd56c8b05ff82474dffcdde73183.bindPopup(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -1762,47 +1771,47 @@ document.addEventListener("DOMContentLoaded", function () {
 });
                      
     
-            geo_json_d1e6e9655c39ddd04bdc7d092e8a1004.addTo(feature_group_0928a8356353bdf28b43a5c90e9dc90d);
+            geo_json_b7a6bd56c8b05ff82474dffcdde73183.addTo(feature_group_69fa3ac2fa0fdf9fddd9f52b5a489abe);
         
     
-            var feature_group_28d6858027d6bb9456e5e9eb66c7aea6 = L.featureGroup(
+            var feature_group_2ebc23d105fed0471d2e25449c39a301 = L.featureGroup(
                 {
 }
             );
         
     
-            var feature_group_b7a6bd56c8b05ff82474dffcdde73183 = L.featureGroup(
+            var feature_group_1832de6e3fa46bf469bb0c7f9db23fcf = L.featureGroup(
                 {
 }
             );
         
     
-        function geo_json_351882dd6382ef05964544ec13f17321_styler(feature) {
-            return BERLIN_DATA.st("geo_json_351882dd6382ef05964544ec13f17321", feature.id);
+        function geo_json_b13fec6714f13a9b4299849dfe178faa_styler(feature) {
+            return BERLIN_DATA.st("geo_json_b13fec6714f13a9b4299849dfe178faa", feature.id);
         }
 
-        function geo_json_351882dd6382ef05964544ec13f17321_onEachFeature(feature, layer) {
+        function geo_json_b13fec6714f13a9b4299849dfe178faa_onEachFeature(feature, layer) {
 
             layer.on({
             });
         };
-        var geo_json_351882dd6382ef05964544ec13f17321 = L.geoJson(null, {
-                onEachFeature: geo_json_351882dd6382ef05964544ec13f17321_onEachFeature,
+        var geo_json_b13fec6714f13a9b4299849dfe178faa = L.geoJson(null, {
+                onEachFeature: geo_json_b13fec6714f13a9b4299849dfe178faa_onEachFeature,
             
-                style: geo_json_351882dd6382ef05964544ec13f17321_styler,
+                style: geo_json_b13fec6714f13a9b4299849dfe178faa_styler,
             ...{
 }
         });
 
-        function geo_json_351882dd6382ef05964544ec13f17321_add (data) {
-            geo_json_351882dd6382ef05964544ec13f17321
+        function geo_json_b13fec6714f13a9b4299849dfe178faa_add (data) {
+            geo_json_b13fec6714f13a9b4299849dfe178faa
                 .addData(data);
         }
-            geo_json_351882dd6382ef05964544ec13f17321_add(BERLIN_DATA.fc("geo_json_351882dd6382ef05964544ec13f17321"));
+            geo_json_b13fec6714f13a9b4299849dfe178faa_add(BERLIN_DATA.fc("geo_json_b13fec6714f13a9b4299849dfe178faa"));
 
         
     
-    geo_json_351882dd6382ef05964544ec13f17321.bindTooltip(
+    geo_json_b13fec6714f13a9b4299849dfe178faa.bindTooltip(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -1837,7 +1846,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
                      
     
-    geo_json_351882dd6382ef05964544ec13f17321.bindPopup(
+    geo_json_b13fec6714f13a9b4299849dfe178faa.bindPopup(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -1869,57 +1878,57 @@ document.addEventListener("DOMContentLoaded", function () {
 });
                      
     
-            geo_json_351882dd6382ef05964544ec13f17321.addTo(feature_group_b7a6bd56c8b05ff82474dffcdde73183);
+            geo_json_b13fec6714f13a9b4299849dfe178faa.addTo(feature_group_1832de6e3fa46bf469bb0c7f9db23fcf);
         
     
-            var feature_group_79aa05b2811b5da03b9db231bdd579ba = L.featureGroup(
+            var feature_group_c243b7d719e8d6783911e88f5d47e7fa = L.featureGroup(
                 {
 }
             );
         
     
-            var circle_b13fec6714f13a9b4299849dfe178faa = L.circle(
+            var circle_e5ae54f707a63aac4e2e3be1405a4623 = L.circle(
                 [52.514505, 13.350111],
                 {"bubblingMouseEvents": true, "color": "#2b6cb0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2b6cb0", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19500.0, "stroke": true, "weight": 2}
-            ).addTo(feature_group_79aa05b2811b5da03b9db231bdd579ba);
+            ).addTo(feature_group_c243b7d719e8d6783911e88f5d47e7fa);
         
     
-        var popup_c243b7d719e8d6783911e88f5d47e7fa = L.popup({
+        var popup_3779af7a6870d373de00b2f8d2f22f06 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_7e35b80642d10dc04fdfab8ab2709b8e = BERLIN_DATA.el("html_7e35b80642d10dc04fdfab8ab2709b8e");
-                popup_c243b7d719e8d6783911e88f5d47e7fa.setContent(html_7e35b80642d10dc04fdfab8ab2709b8e);
+                var html_042dba56d0840e3a78cabbf06faafb43 = BERLIN_DATA.el("html_042dba56d0840e3a78cabbf06faafb43");
+                popup_3779af7a6870d373de00b2f8d2f22f06.setContent(html_042dba56d0840e3a78cabbf06faafb43);
             
         
 
-        circle_b13fec6714f13a9b4299849dfe178faa.bindPopup(popup_c243b7d719e8d6783911e88f5d47e7fa)
+        circle_e5ae54f707a63aac4e2e3be1405a4623.bindPopup(popup_3779af7a6870d373de00b2f8d2f22f06)
         ;
 
         
     
     
-            var feature_group_601ae1090ee0409ec7709610dea60ea5 = L.featureGroup(
+            var feature_group_3366ab3c25ed5e1d3112d965cb97bdc4 = L.featureGroup(
                 {
 }
             );
         
     
-            feature_group_601ae1090ee0409ec7709610dea60ea5.addTo(map_48f0769d618c5b3669fcdd5c4e0dca28);
+            feature_group_3366ab3c25ed5e1d3112d965cb97bdc4.addTo(map_48f0769d618c5b3669fcdd5c4e0dca28);
         
     
-            var layer_control_042dba56d0840e3a78cabbf06faafb43_layers = {
+            var layer_control_cbdda4a8692e348693a9b77d129d8e86_layers = {
                 base_layers : {
                 },
                 overlays :  {
-                    "Pins: last 7 days" : feature_group_d2a88d3446bf904623c1c14abb92d2e3,
-                    "Pins: days 8\u201330" : feature_group_4cb8538b622392c9e5c28cb492c46602,
-                    "Pins: days 31\u201390" : feature_group_b2ee5fa7fec37588d23dc5a130347d37,
-                    "Pins: days 91\u2013180" : feature_group_3bf343b9bdb51764e9b4b804c085c7b8,
-                    "Pins: days 181\u2013365" : feature_group_867898e1f95608524f1e89c294771f48,
-                    "Pins: older than 365 days" : feature_group_41a75b0f70915dd80c87da6ab32f541a,
+                    "Incidents: last 7 days" : feature_group_d2a88d3446bf904623c1c14abb92d2e3,
+                    "Incidents: days 8\u201330" : feature_group_4cb8538b622392c9e5c28cb492c46602,
+                    "Incidents: days 31\u201390" : feature_group_b2ee5fa7fec37588d23dc5a130347d37,
+                    "Incidents: days 91\u2013180" : feature_group_3bf343b9bdb51764e9b4b804c085c7b8,
+                    "Incidents: days 181\u2013365" : feature_group_867898e1f95608524f1e89c294771f48,
+                    "Incidents: older than 365 days" : feature_group_41a75b0f70915dd80c87da6ab32f541a,
                     "Neighborhood: Total offenses (2025)" : feature_group_24b19caf6a72f02a2acbfe42fbb1a2af,
                     "Neighborhood: Robbery (2025)" : feature_group_7376971d3ec4511177bbd147929734b9,
                     "Neighborhood: Street / purse robbery (2025)" : feature_group_f1cfaf32ccc308944d9f103da8911e28,
@@ -1939,16 +1948,17 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Neighborhood: Neighborhood-level offenses (Kieztaten) (2025)" : feature_group_be3f3f99477a589183cc485c225adfbb,
                     "Neighborhood: Offense rate per 100k residents 2025" : feature_group_b704b6bddfd1c167b352745a9191cecd,
                     "Central corridor (Tiergarten / Mitte) ~2.5 km + landmark areas (privacy-safe)" : feature_group_0b575151779c2cdce3df74479b422537,
-                    "Bicycle theft (open data) \u2014 Planungsraum (~12 months)" : feature_group_0928a8356353bdf28b43a5c90e9dc90d,
-                    "Berlin Fire Department incidents (posts to 27 Nov 2026, fetched 29 Nov 2026)" : feature_group_28d6858027d6bb9456e5e9eb66c7aea6,
-                    "Crime-burdened areas (kbO)" : feature_group_b7a6bd56c8b05ff82474dffcdde73183,
-                    "Study radius (Victory Column \u2192 BER)" : feature_group_79aa05b2811b5da03b9db231bdd579ba,
-                    "Landmarks (Victory Column / BER / Brandenburger Tor)" : feature_group_601ae1090ee0409ec7709610dea60ea5,
+                    "Clayallee Corridor Zone" : feature_group_a95555f0f73c3530776c4b112e8f6236,
+                    "Bicycle theft (open data) \u2014 Planungsraum (~12 months)" : feature_group_69fa3ac2fa0fdf9fddd9f52b5a489abe,
+                    "Berlin Fire Department incidents (posts to 27 Nov 2026, fetched 30 Nov 2026)" : feature_group_2ebc23d105fed0471d2e25449c39a301,
+                    "Crime-burdened areas (kbO)" : feature_group_1832de6e3fa46bf469bb0c7f9db23fcf,
+                    "Study radius (Victory Column \u2192 BER)" : feature_group_c243b7d719e8d6783911e88f5d47e7fa,
+                    "Landmarks (Victory Column / BER / Brandenburger Tor)" : feature_group_3366ab3c25ed5e1d3112d965cb97bdc4,
                 },
             };
-            let layer_control_042dba56d0840e3a78cabbf06faafb43 = L.control.layers(
-                layer_control_042dba56d0840e3a78cabbf06faafb43_layers.base_layers,
-                layer_control_042dba56d0840e3a78cabbf06faafb43_layers.overlays,
+            let layer_control_cbdda4a8692e348693a9b77d129d8e86 = L.control.layers(
+                layer_control_cbdda4a8692e348693a9b77d129d8e86_layers.base_layers,
+                layer_control_cbdda4a8692e348693a9b77d129d8e86_layers.overlays,
                 {
   "position": "topright",
   "collapsed": true,
@@ -1958,7 +1968,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         
 ;
-/* Phase 2: pins, Fire Department posts and landmarks are built from data (no per-marker code in the page). */
+/* Phase 2: incidents, Fire Department posts and landmarks are built from data (no per-marker code in the page). */
 (function () {
   "use strict";
   var P = window.BERLIN_P2, J = P.J, D = window.BERLIN_DATA;
@@ -2041,8 +2051,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var DMAX = DATED.length ? Math.max.apply(null, DATED.map(function (p) { return p.n; })) : 0;
 
   // ---------- state ----------
-  var S = {view: "map", date: DMAX, win: 0, speed: 3, newOnly: false, corr: false, q: "", theme: "system"};
-  var mainMap = null, groups = [], tiles = [], hiddenMain = [], mainZones = null;
+  var S = {view: "map", date: DMAX, win: 0, speed: 3, newOnly: false, corr: false, zone: false, q: "", theme: "system"};
+  var mainMap = null, groups = [], tiles = [], hiddenMain = [], mainZones = null, mainZoneC = null, tlZoneC = null;
   var tl = null, tlLayer = null, tlTiles = null, tlZones = null, timer = null, ready = false;
   var MQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   var MQ600 = window.matchMedia ? window.matchMedia("(max-width: 600px)") : null;
@@ -2053,6 +2063,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!ACTIVE[p.c]) return false;
     if (S.newOnly && !p.nw) return false;
     if (S.corr && !p.k) return false;
+    if (S.zone && !p.z) return false;
     if (S.q && p.s.indexOf(S.q) < 0) return false;
     return true;
   }
@@ -2081,6 +2092,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (st["new"] !== undefined) S.newOnly = st["new"] === "1";
     if (st.corridor !== undefined) S.corr = st.corridor === "1";
     else if (st.corr !== undefined) S.corr = st.corr === "1";  // legacy links
+    if (st.zone !== undefined) S.zone = st.zone === "1";
     if (st.q !== undefined) S.q = fold(st.q).trim();
     if (validTheme(st.theme)) S.theme = st.theme;
   }
@@ -2094,6 +2106,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (S.speed !== 3) parts.push("speed=" + S.speed);
     if (S.newOnly) parts.push("new=1");
     if (S.corr) parts.push("corridor=1");
+    if (S.zone) parts.push("zone=1");
     if (S.q) parts.push("q=" + encodeURIComponent(S.q));
     if (S.theme !== "system") parts.push("theme=" + S.theme);
     return parts.join("&");
@@ -2186,6 +2199,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!mainZones) mainZones = zonesLayer();
       if (S.corr && !mainMap.hasLayer(mainZones)) mainZones.addTo(mainMap);
       if (!S.corr && mainMap.hasLayer(mainZones)) mainMap.removeLayer(mainZones);
+      if (!mainZoneC) mainZoneC = zoneCircle();
+      if (S.zone && !mainMap.hasLayer(mainZoneC)) mainZoneC.addTo(mainMap);
+      if (!S.zone && mainMap.hasLayer(mainZoneC)) mainMap.removeLayer(mainZoneC);
     }
   }
   function mainCounts() {
@@ -2204,6 +2220,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function matching() { return PINS.filter(pass).length; }
   // ---------- view fitting (audit 21.11 Phase 1) ----------
   function corrBounds() { return L.polygon(CORR.shape).getBounds(); }
+  function zoneCircle() { return L.circle([CORR.zone.lat, CORR.zone.lon], {radius: CORR.zone.r, color: "#c05621", weight: 1.5, fillColor: "#c05621", fillOpacity: 0.06, dashArray: "6 4", interactive: false}); }
+  function zoneBounds() { return L.latLng(CORR.zone.lat, CORR.zone.lon).toBounds(2 * CORR.zone.r); }
   function visiblePinLatLngs() {
     var pts = [];
     groups.forEach(function (g) {
@@ -2220,7 +2238,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!mainMap || !mainMap._container || !mainMap._container.clientHeight) return null;
     mainMap.invalidateSize();
     var pad = {padding: [16, 16]};
-    if (S.corr) { mainMap.fitBounds(corrBounds(), pad); lastFit = "corridor"; }
+    if (S.zone) { mainMap.fitBounds(zoneBounds(), pad); lastFit = "zone"; }
+    else if (S.corr) { mainMap.fitBounds(corrBounds(), pad); lastFit = "corridor"; }
     else {
       var pts = visiblePinLatLngs();
       if (!pts.length) return null;
@@ -2231,7 +2250,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function fitTL() {
     if (!tl) return;
-    if (S.corr) tl.fitBounds(corrBounds(), {padding: [16, 16]});
+    if (S.zone) tl.fitBounds(zoneBounds(), {padding: [16, 16]});
+    else if (S.corr) tl.fitBounds(corrBounds(), {padding: [16, 16]});
     else if (DATED.length) tl.fitBounds(L.latLngBounds(DATED.map(function (p) { return [p.la, p.lo]; })).pad(0.04));
   }
   function refreshUI() {
@@ -2247,9 +2267,11 @@ document.addEventListener("DOMContentLoaded", function () {
     $("new-n").textContent = String(NEW_N);
     $("btn-new").setAttribute("aria-pressed", S.newOnly ? "true" : "false");
     $("btn-corr").setAttribute("aria-pressed", S.corr ? "true" : "false");
+    $("btn-zone").setAttribute("aria-pressed", S.zone ? "true" : "false");
+    $("zone-n").textContent = String(PINS.filter(function (p) { return p.z; }).length);
     var sb = $("berlin-search");
     if (sb && fold(sb.value).trim() !== S.q) sb.value = S.q;
-    $("tb-status").textContent = mc.total + " pins on map \u00b7 " + matching() + "/" + PINS.length +
+    $("tb-status").textContent = mc.total + " incidents on map \u00b7 " + matching() + "/" + PINS.length +
       " match filters (age layers also apply)";
     return mc;
   }
@@ -2346,10 +2368,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     $("tl-axis-min").textContent = dstr(DMIN);
     $("tl-axis-max").textContent = dstr(DMAX);
-    $("tl-note").textContent = "Pin dates are the incident date from the police release. The timeline steps by day; " +
-      "the hour, where the release gives one, is shown in each pin's popup and in Analytics (hour \u00d7 weekday). Dashed ring = approximate location (borough/street centroid). " +
-      "Newest pins in view get a red halo; red outline = new since the last build; older pins fade. " +
-      (UNDATED ? UNDATED + " pin(s) without a valid date are left off the timeline. " : "All " + PINS.length + " pins have a valid date. ") +
+    $("tl-note").textContent = "Incident dates are the incident date from the police release. The timeline steps by day; " +
+      "the hour, where the release gives one, is shown in each incident's popup and in Analytics (hour \u00d7 weekday). Dashed ring = approximate location (borough/street centroid). " +
+      "Newest incidents in view get a red halo; red outline = new since the last build; older incidents fade. " +
+      (UNDATED ? UNDATED + " incident(s) without a valid date are left off the timeline. " : "All " + PINS.length + " incidents have a valid date. ") +
       "Coverage varies by month (see Analytics \u2192 listed vs pinned); a quiet month may be a collection gap, not a real drop.";
   }
   function renderTL() {
@@ -2378,11 +2400,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     if (S.corr && !tl.hasLayer(tlZones)) tlZones.addTo(tl);
     if (!S.corr && tl.hasLayer(tlZones)) tl.removeLayer(tlZones);
+    if (!tlZoneC) tlZoneC = zoneCircle();
+    if (S.zone && !tl.hasLayer(tlZoneC)) tlZoneC.addTo(tl);
+    if (!S.zone && tl.hasLayer(tlZoneC)) tl.removeLayer(tlZoneC);
     $("tl-slider").value = S.date;
     $("tl-mode").value = String(S.win);
     $("tl-speed").value = String(S.speed);
     var win = S.win > 0 ? (dstr(S.date - S.win + 1) + " \u2192 " + dstr(S.date)) : (dstr(DMIN) + " \u2192 " + dstr(S.date));
-    $("tl-label").textContent = dstr(S.date) + " \u00b7 " + shown + " pins (" + win + ")";
+    $("tl-label").textContent = dstr(S.date) + " \u00b7 " + shown + " incidents (" + win + ")";
     return shown;
   }
   function drawHist() {
@@ -2461,7 +2486,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function renderAnalytics() {
     var dk = isDark(), hd = heatData(), i, j, out = [];
-    $("an-summary").textContent = hd.total + " of " + PINS.length + " pins match the current filters " +
+    $("an-summary").textContent = hd.total + " of " + PINS.length + " incidents match the current filters " +
       "(types, search, Corridor only, New). All dates " + dstr(DMIN) + " \u2192 " + dstr(DMAX) + ".";
     var box = $("an-heat-box"), W = Math.max(300, box.clientWidth || 600), lw = 36, top = 16;
     var cw = (W - lw - 4) / 24, ch = Math.min(26, Math.max(16, cw)), max = 1;
@@ -2482,7 +2507,7 @@ document.addEventListener("DOMContentLoaded", function () {
     svg.setAttribute("height", H);
     svg.innerHTML = out.join("");
     var timed = hd.total - hd.notime;
-    $("an-heat-note").textContent = timed + " pins placed by hour; no time in the report text: " + hd.notime +
+    $("an-heat-note").textContent = timed + " incidents placed by hour; no time in the report text: " + hd.notime +
       " (not in the grid). Max " + max + " per cell. Hours are parsed from the English summary (\u201c~20:00\u201d); " +
       "a few may be the police release/report time rather than the incident time. Weekday = incident date.";
     // borough x month grid: sticky borough labels | scrollable month cells | totals
@@ -2536,7 +2561,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     if (nr) { bsvg.innerHTML = o2.join(""); lsvg.innerHTML = oL.join(""); tsvg.innerHTML = oT.join(""); }
     else { bsvg.innerHTML = ""; tsvg.innerHTML = ""; lsvg.setAttribute("width", 300); lsvg.style.width = "300px";
-      lsvg.innerHTML = '<text x="0" y="14" font-size="12">No pins match the filters.</text>'; }
+      lsvg.innerHTML = '<text x="0" y="14" font-size="12">No incidents match the filters.</text>'; }
     var sc = $("an-boro-scroll");
     if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = sc.scrollWidth;  // newest months in view
     $("an-tip").hidden = true;
@@ -2562,7 +2587,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var cov = renderCoverage(dk);
     return {heat: hd, boro: bd, cov: cov};
   }
-  // listed vs pinned per month (all pins, not filtered: this is a data-coverage view)
+  // listed vs pinned per month (all incidents, not filtered: this is a data-coverage view)
   function renderCoverage(dk) {
     var box = $("an-cov-box"), svg = $("an-cov");
     if (!box || !svg) return null;
@@ -2584,7 +2609,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var H = top + COV.length * rh + 4;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("height", H); svg.innerHTML = out.join("");
     var gaps = COV.filter(function (c) { return c.gap; }).map(function (c) { return c.m; });
-    $("an-cov-note").textContent = "Dark bar = pins on the map for that month; light bars = police releases listed in the berlin.de archive " +
+    $("an-cov-note").textContent = "Dark bar = incidents on the map for that month; light bars = police releases listed in the berlin.de archive " +
       "(" + COV_SRC + ") and the crime-relevant subset (title keyword filter). Months marked \u201cgap\u201d have fewer than " +
       Math.round(COV_GAP * 100) + "% of crime-relevant releases pinned" + (gaps.length ? ": " + gaps.join(", ") + "." : " (none).") +
       " Not every relevant release is mappable (no location, outside the study circle).";
@@ -2664,7 +2689,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     $("btn-corr").addEventListener("click", function () {
       S.corr = !S.corr; onFilterChange();
-      setTimeout(function () { if (S.view === "map") fitMain(); else fitTL(); }, 0);  // zoom to corridor / back to pins
+      setTimeout(function () { if (S.view === "map") fitMain(); else fitTL(); }, 0);  // zoom to corridor / back to incidents
+    });
+    $("btn-zone").addEventListener("click", function () {
+      S.zone = !S.zone; onFilterChange();
+      setTimeout(function () { if (S.view === "map") fitMain(); else fitTL(); }, 0);
     });
     $("btn-new").addEventListener("click", function () { S.newOnly = !S.newOnly; onFilterChange(); });
     $("btn-link").addEventListener("click", copyLink);
@@ -2683,14 +2712,14 @@ document.addEventListener("DOMContentLoaded", function () {
       var h = readHash();
       if (!h.view) h.view = "map";
       CATS.forEach(function (c) { ACTIVE[c.id] = true; });
-      S.date = DMAX; S.win = 0; S.speed = 3; S.newOnly = false; S.corr = false; S.q = "";
+      S.date = DMAX; S.win = 0; S.speed = 3; S.newOnly = false; S.corr = false; S.zone = false; S.q = "";
       S.theme = storedTheme() || "system";
-      var wasCorr = S.corr;
+      var wasCorr = S.corr, wasZone = S.zone;
       applyHash(h);
       applyTheme();
       onFilterChange();
       setView(S.view);
-      if (S.corr !== wasCorr) setTimeout(function () { fitMain(); fitTL(); }, 0);
+      if (S.corr !== wasCorr || S.zone !== wasZone) setTimeout(function () { fitMain(); fitTL(); }, 0);
     });
     setupLegend();
     ready = true;
@@ -2699,7 +2728,7 @@ document.addEventListener("DOMContentLoaded", function () {
     refreshUI();
     if (mainMap) mainMap.on("overlayadd overlayremove", refreshUI);
     setView(S.view);
-    setTimeout(fitMain, 0);  // fit the map to the visible pins (or the corridor) on load
+    setTimeout(fitMain, 0);  // fit the map to the visible incidents (or the corridor) on load
   }
 
   // Read-only hook for scripted QA / debugging (no network, no storage).
@@ -2709,9 +2738,11 @@ document.addEventListener("DOMContentLoaded", function () {
     types: function () { return PRESENT.map(function (c) { return c.id; }); },
     totals: function () { return JSON.parse(JSON.stringify(TOTAL)); },
     state: function () { return {view: S.view, date: dstr(S.date), win: S.win, speed: S.speed, newOnly: S.newOnly,
-      corr: S.corr, q: S.q, theme: S.theme, types: PRESENT.filter(function (c) { return ACTIVE[c.id]; }).map(function (c) { return c.id; })}; },
+      corr: S.corr, zone: S.zone, q: S.q, theme: S.theme, types: PRESENT.filter(function (c) { return ACTIVE[c.id]; }).map(function (c) { return c.id; })}; },
     matching: matching,
     passIds: function () { var o = []; PINS.forEach(function (p, i) { if (pass(p)) o.push(i); }); return o; },  // 21g exports/briefing
+    zonePins: function () { return PINS.filter(function (p) { return p.z; }).length; },
+    setZone: function (on) { S.zone = !!on; onFilterChange(); return matching(); },
     corridorPins: function () { return PINS.filter(function (p) { return p.k; }).length; },
     setType: function (id, on) { ACTIVE[id] = !!on; onFilterChange(); },
     setAll: setAll,
@@ -2955,7 +2986,7 @@ document.addEventListener("DOMContentLoaded", function () {
         b.setAttribute("aria-hidden", "true");
         b.textContent = String(cl.length);
         top._icon.appendChild(b);
-        top._icon.setAttribute("aria-label", (top.options.berlinLabel || "Pin") + ". " + cl.length +
+        top._icon.setAttribute("aria-label", (top.options.berlinLabel || "Incident") + ". " + cl.length +
           " reports at this spot; press Enter or tap to spread them.");
       });
       for (i = 0; i < ms.length; i++) delete ms[i]._bp;
@@ -2982,7 +3013,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (n <= 8) {
           var r = Math.max(34, n * 46 / (2 * Math.PI)), a = 2 * Math.PI * i / n - Math.PI / 2;
           p = c.add(L.point(Math.cos(a) * r, Math.sin(a) * r));
-        } else {  // sunflower layout keeps ~40 px between pins for large stacks
+        } else {  // sunflower layout keeps ~40 px between incidents for large stacks
           var rr = 24 * Math.sqrt(i + 1), aa = i * 2.39996;
           p = c.add(L.point(Math.cos(aa) * rr, Math.sin(aa) * rr));
         }
@@ -3075,7 +3106,7 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   })();
 
-  // ---------- pins / landmarks: accessible names ----------
+  // ---------- incidents / landmarks: accessible names ----------
   (P.markers || []).forEach(function (m) { if (m._icon && m.options.berlinLabel) m._icon.setAttribute("aria-label", m.options.berlinLabel); });
 
   // ---------- kiosk / TV mode: ?kiosk=1 (larger type, no hover-only UI), optional &cycle=<seconds> ----------
@@ -3134,7 +3165,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ------------------------------------------------------------------ map layers (all off by default)
   var LAYERS = {}, ORDER = [];
-  // own pane above the neighbourhood fills (overlayPane 400) and below pins (markerPane 600)
+  // own pane above the neighbourhood fills (overlayPane 400) and below incidents (markerPane 600)
   if (MAIN && !MAIN.getPane("p3pane")) { MAIN.createPane("p3pane"); MAIN.getPane("p3pane").style.zIndex = 450; }
   function addLayer(key, name, layer) { LAYERS[key] = layer; ORDER.push([key, name]); if (LC) LC.addOverlay(layer, name); }
   function hexLayer(H, title) {
@@ -3142,15 +3173,15 @@ document.addEventListener("DOMContentLoaded", function () {
     H.cells.forEach(function (c) {
       var t = H.max ? c.n / H.max : 0;
       L.polygon(c.p, {pane: "p3pane", color: "#081d58", weight: 1.2, opacity: 0.9, fillColor: ramp(0.35 + 0.65 * t), fillOpacity: 0.65, className: "p3-hex"})
-        .bindPopup("<b>" + esc(title) + "</b><br>" + c.n + " pin" + (c.n === 1 ? "" : "s") + " in this cell (about " +
+        .bindPopup("<b>" + esc(title) + "</b><br>" + c.n + " incident" + (c.n === 1 ? "" : "s") + " in this cell (about " +
           Math.round(H.hex_m * 2 / 100) / 10 + " km across).<br><small>Counts of collected police releases, not rates.</small>")
         .addTo(g);
     });
     return g;
   }
   var hot = X.hot, un = X.unrest;
-  addLayer("hot", sw("#225ea8", "hex") + "Hotspots: serious violence, last " + hot.days + " days (" + hot.n + " pins, hex-bin)", hexLayer(hot, "Serious violence, last " + hot.days + " days"));
-  addLayer("unrest", sw("#41b6c4", "hex") + "Historic unrest: riots, barricades, crowd pyrotechnics (" + un.n + " pins, hex-bin)", hexLayer(un, "Historic unrest (all dates)"));
+  addLayer("hot", sw("#225ea8", "hex") + "Hotspots: serious violence, last " + hot.days + " days (" + hot.n + " incidents, hex-bin)", hexLayer(hot, "Serious violence, last " + hot.days + " days"));
+  addLayer("unrest", sw("#41b6c4", "hex") + "Historic unrest: riots, barricades, crowd pyrotechnics (" + un.n + " incidents, hex-bin)", hexLayer(un, "Historic unrest (all dates)"));
   var infra = L.featureGroup();
   X.infra.items.forEach(function (it) {
     var p = PINS[it.i];
@@ -3263,7 +3294,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .then(loadOsint, function (e) { OSN.error = (e && e.message) || "error"; loadOsint([]); });
   } else { OSN.error = "not loaded from file:// (open the page over http/https)"; loadOsint([]); }
 
-  // ------------------------------------------------------------------ exports (pins matching the current filters)
+  // ------------------------------------------------------------------ exports (incidents matching the current filters)
   function currentIds() {
     var F = window.BerlinMapFeatures;
     return F && F.passIds ? F.passIds() : PINS.map(function (p, i) { return i; });
@@ -3276,12 +3307,12 @@ document.addEventListener("DOMContentLoaded", function () {
   function geojson() {
     var ids = currentIds();
     return JSON.stringify({type: "FeatureCollection",
-      name: "Berlin crime map pins (" + ids.length + ", build " + X.ref + ")",
+      name: "Berlin crime map incidents (" + ids.length + ", build " + X.ref + ")",
       features: ids.map(function (i) { var p = PINS[i]; return {type: "Feature", geometry: {type: "Point", coordinates: [p.lo, p.la]}, properties: featureProps(p)}; })}, null, 1);
   }
   function kml() {
     var ids = currentIds(), o = ['<?xml version="1.0" encoding="UTF-8"?>', '<kml xmlns="http://www.opengis.net/kml/2.2"><Document>',
-      "<name>Berlin crime map pins (" + ids.length + ", build " + esc(X.ref) + ")</name>"];
+      "<name>Berlin crime map incidents (" + ids.length + ", build " + esc(X.ref) + ")</name>"];
     ids.forEach(function (i) {
       var p = PINS[i], f = featureProps(p);
       o.push("<Placemark><name>" + esc(p.d + ": " + p.t) + "</name><description>" + esc(f.category + "; " + f.type + "; " + f.borough + "; " +
@@ -3296,7 +3327,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var b = new Blob([txt], {type: kind === "kml" ? "application/vnd.google-earth.kml+xml" : "application/geo+json"});
     var a = document.createElement("a");
     a.href = URL.createObjectURL(b);
-    a.download = "berlin-crime-map-pins-" + X.ref + (kind === "kml" ? ".kml" : ".geojson");
+    a.download = "berlin-crime-map-incidents-" + X.ref + (kind === "kml" ? ".kml" : ".geojson");
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     return txt.length;
@@ -3313,12 +3344,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var rows = CATS.filter(function (c) { return EX.bycat[c.id]["90"] > 0; });
     h.push('<div class="p3-scroll"><table class="p3-tab"><thead><tr><th>Type</th><th>7 d</th><th>30 d</th><th>90 d</th><th>Week over week</th></tr></thead><tbody>');
     rows.forEach(function (c) { var b = EX.bycat[c.id]; h.push("<tr><td>" + sw(c.color) + esc(c.label) + "</td><td>" + b["7"] + "</td><td>" + b["30"] + "</td><td>" + b["90"] + "</td><td>" + esc(wowTxt(EX.wow[c.id])) + "</td></tr>"); });
-    if (!rows.length) h.push('<tr><td colspan="5">No corridor pins in the last 90 days.</td></tr>');
-    h.push("</tbody></table></div><div class=\"an-note\">Counts of collected police releases with a street-level or approximate location inside the corridor (rough district-level pins are never counted). " +
+    if (!rows.length) h.push('<tr><td colspan="5">No corridor incidents in the last 90 days.</td></tr>');
+    h.push("</tbody></table></div><div class=\"an-note\">Counts of collected police releases with a street-level or approximate location inside the corridor (rough district-level incidents are never counted). " +
       "Windows end on the build date " + esc(dfmt(X.ref)) + ". Not a risk score.</div>");
     h.push('<div class="p3-actions"><button type="button" id="p3-btn-brief">Briefing (print / save as PDF)</button>' +
       '<button type="button" id="p3-btn-geojson">Export GeoJSON</button><button type="button" id="p3-btn-kml">Export KML</button>' +
-      '<span class="an-note">Exports and the briefing use the pins that match the current filters.</span></div></section>');
+      '<span class="an-note">Exports and the briefing use the incidents that match the current filters.</span></div></section>');
     return h.join("");
   }
   function heatTable(rows, cols, cell, label) {
@@ -3335,26 +3366,26 @@ document.addEventListener("DOMContentLoaded", function () {
     return h.join("");
   }
   function trendsHtml() {
-    var h = ['<section class="p3-sec" id="p3-trends"><h3>Trends: pins by type per month (all months, incl. older than 12 months)</h3>'];
+    var h = ['<section class="p3-sec" id="p3-trends"><h3>Trends: incidents by type per month (all months, incl. older than 12 months)</h3>'];
     var rows = CATS.map(function (c) { return {h: sw(c.color) + esc(c.label), v: T.cat_month[c.id]}; })
       .filter(function (r) { return r.v.some(function (x) { return x; }); });
-    h.push(heatTable(rows, T.months.map(mfmt), null, "Pins by type per month"));
-    h.push('<div class="an-note">' + T.n_pins + " pins counted, " + T.n_old + " of them older than 12 months (hidden on the map by default, always counted here).</div>");
-    h.push("<h3>Year on year: pins per month vs the same month a year earlier</h3>");
-    h.push('<div class="p3-scroll"><table class="p3-tab" id="p3-yoy"><thead><tr><th>Month</th><th>Pins</th><th>Year earlier</th><th>Pins</th><th>Change</th></tr></thead><tbody>' +
+    h.push(heatTable(rows, T.months.map(mfmt), null, "Incidents by type per month"));
+    h.push('<div class="an-note">' + T.n_pins + " incidents counted, " + T.n_old + " of them older than 12 months (hidden on the map by default, always counted here).</div>");
+    h.push("<h3>Year on year: incidents per month vs the same month a year earlier</h3>");
+    h.push('<div class="p3-scroll"><table class="p3-tab" id="p3-yoy"><thead><tr><th>Month</th><th>Incidents</th><th>Year earlier</th><th>Incidents</th><th>Change</th></tr></thead><tbody>' +
       T.yoy.map(function (r) { var d = r.n - r.prev; return '<tr data-m="' + esc(r.m) + '" data-n="' + r.n + '" data-prev="' + r.prev + '"><td>' + esc(mfmt(r.m)) + "</td><td>" + r.n + "</td><td>" + esc(mfmt(r.prev_m)) + "</td><td>" + r.prev + "</td><td>" + (d > 0 ? "+" : "") + d + "</td></tr>"; }).join("") +
-      '</tbody></table></div><div class="an-note">OSINT pin counts depend on how many releases were collected per month (see the listed-vs-pinned chart); not a crime rate.</div>');
-    h.push("<h3>Trends: corridor pins by hour \u00d7 weekday (all dates)</h3>");
-    h.push(heatTable(T.corr_heat.map(function (r, i) { return {h: WD[i], v: r}; }), Array.apply(null, Array(24)).map(function (_, i) { return (i < 10 ? "0" : "") + i; }), null, "Corridor pins by hour and weekday"));
-    h.push('<div class="an-note">' + T.corr_heat_n + " corridor pins with a reported time; " + T.corr_heat_unknown + " without a time are left out.</div>");
+      '</tbody></table></div><div class="an-note">OSINT incident counts depend on how many releases were collected per month (see the listed-vs-pinned chart); not a crime rate.</div>');
+    h.push("<h3>Trends: corridor incidents by hour \u00d7 weekday (all dates)</h3>");
+    h.push(heatTable(T.corr_heat.map(function (r, i) { return {h: WD[i], v: r}; }), Array.apply(null, Array(24)).map(function (_, i) { return (i < 10 ? "0" : "") + i; }), null, "Corridor incidents by hour and weekday"));
+    h.push('<div class="an-note">' + T.corr_heat_n + " corridor incidents with a reported time; " + T.corr_heat_unknown + " without a time are left out.</div>");
     var B = T.boro_hz, Y = B.years;
     h.push("<h3>Boroughs: offences per 100,000 residents (" + Y[0] + " vs " + Y[1] + ")</h3>");
     h.push('<label class="p3-sel">Offence <select id="p3-boro-k">' + Object.keys(B.labels).map(function (k) { return '<option value="' + k + '">' + esc(B.labels[k]) + "</option>"; }).join("") + "</select></label>");
-    h.push('<div id="p3-boro"></div><div class="an-note">Source: ' + esc(B.src) + ". Official rates (all reported offences), unlike the OSINT pin counts above.</div>");
+    h.push('<div id="p3-boro"></div><div class="an-note">Source: ' + esc(B.src) + ". Official rates (all reported offences), unlike the OSINT incident counts above.</div>");
     h.push("<h3>Last 7 days vs the 4-week average</h3>");
     var l = T.last7, rr = CATS.filter(function (c) { return l[c.id][0] || l[c.id][1]; });
     h.push('<div class="p3-scroll"><table class="p3-tab"><thead><tr><th>Type</th><th>Last 7 days</th><th>4-week avg / week</th><th></th></tr></thead><tbody>');
-    h.push("<tr><td><b>All pins</b></td><td><b>" + T.last7_all[0] + "</b></td><td>" + T.last7_all[1] + "</td><td>" + bar(T.last7_all) + "</td></tr>");
+    h.push("<tr><td><b>All incidents</b></td><td><b>" + T.last7_all[0] + "</b></td><td>" + T.last7_all[1] + "</td><td>" + bar(T.last7_all) + "</td></tr>");
     rr.forEach(function (c) { h.push("<tr><td>" + sw(c.color) + esc(c.label) + "</td><td>" + l[c.id][0] + "</td><td>" + l[c.id][1] + "</td><td>" + bar(l[c.id]) + "</td></tr>"); });
     h.push("</tbody></table></div><div class=\"an-note\">The latest week is often incomplete: police releases are collected with a delay.</div></section>");
     return h.join("");
@@ -3378,7 +3409,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function anomalyHtml() {
     var f = X.anomaly.filter(function (a) { return a.flag; });
     var h = ['<section class="p3-sec" id="p3-anomaly"><h3>Anomaly flags (not alerts)</h3>'];
-    h.push('<div class="an-note">A flag means the last 7 days have at least 3 pins and at least twice the median week of the previous 12 weeks. It is a prompt to look closer, not a warning.</div>');
+    h.push('<div class="an-note">A flag means the last 7 days have at least 3 incidents and at least twice the median week of the previous 12 weeks. It is a prompt to look closer, not a warning.</div>');
     h.push('<div class="p3-scroll"><table class="p3-tab"><thead><tr><th>Scope</th><th>Last 7 days</th><th>Median week (12 wks)</th><th>Flag</th></tr></thead><tbody>');
     X.anomaly.filter(function (a) { return a.flag || a.n7 || a.median; }).forEach(function (a) {
       h.push("<tr" + (a.flag ? ' class="p3-flag"' : "") + "><td>" + esc(a.label) + "</td><td>" + a.n7 + "</td><td>" + a.median + "</td><td>" + (a.flag ? "flag" : "\u2013") + "</td></tr>");
@@ -3388,17 +3419,17 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function layersHtml() {
     return '<section class="p3-sec" id="p3-layers"><h3>Map layers added in this version (off by default)</h3><ul class="p3-list">' +
-      "<li><b>Hotspots</b>: " + hot.n + " serious-violence pins of the last " + hot.days + " days in " + hot.cells.length + " hex cells (" + hot.excluded_rough + " rough-location pins left out). " + esc(hot.label) + ".</li>" +
-      "<li><b>Historic unrest</b>: " + un.n + " pins " + esc(dfmt(un.first)) + " \u2013 " + esc(dfmt(un.last)) + " in " + un.cells.length + " cells (" + un.excluded_rough + " rough pins left out); matched by release wording (riot, attacks on police, barricades, assemblies, New Year\u2019s Eve).</li>" +
+      "<li><b>Hotspots</b>: " + hot.n + " serious-violence incidents of the last " + hot.days + " days in " + hot.cells.length + " hex cells (" + hot.excluded_rough + " rough-location incidents left out). " + esc(hot.label) + ".</li>" +
+      "<li><b>Historic unrest</b>: " + un.n + " incidents " + esc(dfmt(un.first)) + " \u2013 " + esc(dfmt(un.last)) + " in " + un.cells.length + " cells (" + un.excluded_rough + " rough incidents left out); matched by release wording (riot, attacks on police, barricades, assemblies, New Year\u2019s Eve).</li>" +
       "<li><b>Infrastructure incidents</b>: " + X.infra.items.length + " (incidents only; no substations, pylons or other sites are mapped).</li>" +
       "<li><b>Emergency</b>: " + E.er.length + " emergency hospitals, " + E.hosp.length + " other hospitals, " + E.police.length + " police stations, " + E.meet.length + " emergency meeting points" +
       (E.mobile.length ? " (plus " + E.mobile.length + " mobile points without a fixed site: " + esc(E.mobile.join(", ")) + ")" : "") + ", " + E.stations.length + " U-/S-Bahn and main stations.</li>" +
       "<li><b>OSINT unconfirmed</b>: <span id=\"p3-osint-n\">" + OSN.shown + "</span> current items from BERLIN osint_unconfirmed.json (confidence labels: " +
         esc(Object.keys(OC).map(function (k) { return OC[k]; }).join("; ")) + "; items disappear after their expiry date).</li></ul>" +
-      '<div class="an-note">Turn layers on in the map\u2019s layer list. Rough-location pins (district centre) are drawn faded on the map.</div></section>';
+      '<div class="an-note">Turn layers on in the map\u2019s layer list. Rough-location incidents (district centre) are drawn faded on the map.</div></section>';
   }
   function flashHtml() {
-    var h = ['<section class="p3-sec" id="p3-flash"><h3>Recurring flashpoint calendar (next 12 months)</h3><div class="p3-scroll"><table class="p3-tab"><thead><tr><th>Next</th><th>Event</th><th>Usual area</th><th>Unrest pins around last date (\u00b13 days)</th></tr></thead><tbody>'];
+    var h = ['<section class="p3-sec" id="p3-flash"><h3>Recurring flashpoint calendar (next 12 months)</h3><div class="p3-scroll"><table class="p3-tab"><thead><tr><th>Next</th><th>Event</th><th>Usual area</th><th>Unrest incidents around last date (\u00b13 days)</th></tr></thead><tbody>'];
     X.flash.events.forEach(function (e) {
       if (!e.next) return;
       h.push("<tr><td>" + esc(dfmt(e.next)) + (e.approx ? " (approx.)" : "") + "<br><small>in " + e.days_to + " days</small></td><td><b>" + esc(e.name) + "</b><br><small>" + esc(e.note) + "</small></td><td>" + esc(e.area) + "</td><td>" +
@@ -3429,9 +3460,9 @@ document.addEventListener("DOMContentLoaded", function () {
       (E.missing.length ? "<li>Not placed (no reliable position): " + esc(E.missing.join("; ")) + "</li>" : "") + "</ul></section>";
   }
   function feedsHtml() {
-    var n = window.BerlinFeeds ? window.BerlinFeeds.ids.length : 4;
+    var n = window.BerlinFeeds ? window.BerlinFeeds.ids.length : 3;
     return '<section class="p3-sec" id="p3-feeds"><h3>Live feeds</h3><div class="an-note">' + n + " public feeds, read while this page is open " +
-      "(weather warnings every 10 min, road and motorway closures hourly, assemblies on load and every 6 h). Text only: nothing is drawn on the map " +
+      "(weather warnings every 10 min, motorway closures hourly, assemblies on load and every 6 h). Text only: nothing is drawn on the map " +
       "and nothing alerts. If a source cannot be reached the box says so and keeps the last update.</div></section>";
   }
   function renderAnalytics() {
@@ -3459,14 +3490,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var soon = X.flash.events.filter(function (e) { return e.next && e.days_to <= 60; });
     var d = document.createElement("section"); d.id = "p3-brief"; d.setAttribute("aria-hidden", "true");
     d.innerHTML = "<h1>Berlin crime map: briefing</h1><p class=\"p3-b-meta\">Data as of " + esc(dfmt(X.ref)) + " \u00b7 printed " + esc(new Date().toISOString().slice(0, 10)) +
-      " \u00b7 " + ids.length + " pins match the filters" + (st.corr ? " (Central corridor only)" : "") + (st.q ? " \u00b7 search \u201c" + esc(st.q) + "\u201d" : "") + "</p>" +
-      "<h2>Central corridor (Tiergarten / Mitte)</h2><p>" + EX.total["7"] + " pins in the last 7 days, " + EX.total["30"] + " in 30 days, " + EX.total["90"] + " in 90 days. This week vs previous: " + esc(wowTxt(EX.tot_wow)) + ".</p>" +
-      "<h2>City-wide: last 7 days vs 4-week average</h2><p>" + T.last7_all[0] + " pins vs " + T.last7_all[1] + " per week on average.</p>" +
+      " \u00b7 " + ids.length + " incidents match the filters" + (st.corr ? " (Central corridor only)" : "") + (st.q ? " \u00b7 search \u201c" + esc(st.q) + "\u201d" : "") + "</p>" +
+      "<h2>Central corridor (Tiergarten / Mitte)</h2><p>" + EX.total["7"] + " incidents in the last 7 days, " + EX.total["30"] + " in 30 days, " + EX.total["90"] + " in 90 days. This week vs previous: " + esc(wowTxt(EX.tot_wow)) + ".</p>" +
+      "<h2>City-wide: last 7 days vs 4-week average</h2><p>" + T.last7_all[0] + " incidents vs " + T.last7_all[1] + " per week on average.</p>" +
       "<h2>Anomaly flags</h2><p>" + (flags.length ? flags.map(function (a) { return esc(a.label) + " (" + a.n7 + " vs median " + a.median + ")"; }).join("; ") : "None.") + "</p>" +
       "<h2>Recurring dates in the next 60 days</h2><p>" + (soon.length ? soon.map(function (e) { return esc(dfmt(e.next) + ": " + e.name + " (" + e.area + ")"); }).join("; ") : "None.") + "</p>" +
-      "<h2>Most recent matching pins</h2><table><thead><tr><th>Date</th><th>Type</th><th>Borough</th><th>Report</th></tr></thead><tbody>" +
+      "<h2>Most recent matching incidents</h2><table><thead><tr><th>Date</th><th>Type</th><th>Borough</th><th>Report</th></tr></thead><tbody>" +
       recent.map(function (p) { return "<tr><td>" + esc(p.d) + "</td><td>" + esc(catLabel(p.c)) + "</td><td>" + esc(p.b) + "</td><td>" + esc(p.t) + (p.r ? " <i>(rough location)</i>" : "") + "</td></tr>"; }).join("") +
-      "</tbody></table><p class=\"p3-b-foot\">Anecdotal / reported pins from Polizei Berlin press releases, collected by hand; incomplete and not a crime rate. Official rates: Kriminalit\u00e4tsatlas Berlin. Map data \u00a9 OpenStreetMap contributors (ODbL) where geocoded.</p>";
+      "</tbody></table><p class=\"p3-b-foot\">Anecdotal / reported incidents from Polizei Berlin press releases, collected by hand; incomplete and not a crime rate. Official rates: Kriminalit\u00e4tsatlas Berlin. Map data \u00a9 OpenStreetMap contributors (ODbL) where geocoded.</p>";
     document.body.appendChild(d);
     if (doPrint) setTimeout(function () { window.print(); }, 50);
     return {pins: ids.length, rows: recent.length, flags: flags.length, soon: soon.length};
@@ -3484,7 +3515,7 @@ document.addEventListener("DOMContentLoaded", function () {
   chip.textContent = "Offline copy: data as of " + dfmt(X.ref); document.body.appendChild(chip);
 
   // ------------------------------------------------------------------ 21h: 'Show older than 12 months' toggle (default off)
-  // Drives the existing 'Pins: older than 365 days' overlay; old pins stay in the data and in Timeline / Analytics either way.
+  // Drives the existing 'Incidents: older than 365 days' overlay; old incidents stay in the data and in Timeline / Analytics either way.
   var OLD = null;
   if (LC && LC._layers) LC._layers.forEach(function (o) { if (o.overlay && /older than 365 days/.test(o.name)) OLD = o.layer; });
   var oldBtn = null;
@@ -3495,7 +3526,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!row || !OLD) return;
     oldBtn = document.createElement("button");
     oldBtn.type = "button"; oldBtn.id = "btn-old"; oldBtn.className = "tb-toggle";
-    oldBtn.title = esc("Show pins older than 12 months on the map (always counted in Timeline and Analytics)");
+    oldBtn.title = esc("Show incidents older than 12 months on the map (always counted in Timeline and Analytics)");
     oldBtn.innerHTML = esc("Show older than 12 months");
     oldBtn.addEventListener("click", function () { setOld(!(MAIN && MAIN.hasLayer(OLD))); });
     if (after && after.parentNode === row) row.insertBefore(oldBtn, after.nextSibling); else row.appendChild(oldBtn);
@@ -3512,8 +3543,8 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 })();
 ;
-/* Phase 3b live feeds (21g3, Timmay decisions). Four read-only public feeds, each behind its own build-time flag:
-   DWD weather warnings (every 10 min), VIZ road closures (hourly), Autobahn closures/warnings on Berlin's motorways
+/* Phase 3b live feeds (21g3, Timmay decisions). Three read-only public feeds, each behind its own build-time flag:
+   DWD weather warnings (every 10 min), Autobahn closures/warnings on Berlin's motorways
    (hourly, generic text only) and the Polizei Berlin assembly list (on load and every 6 h).
    fetch(): credentials "omit", referrerPolicy "no-referrer", 15 s timeout; text only, through the shared esc().
    No alerts, notifications, sounds or drawn routes; nothing is stored; the service worker never caches these responses.
@@ -3554,20 +3585,6 @@ document.addEventListener("DOMContentLoaded", function () {
           out.push(txt(p.SEVERITY) + ": " + txt(p.HEADLINE) + (ex && !isNaN(ex) ? " (until " + bDay(ex) + " " + bTime(ex) + ")" : ""));
         });
         return {items: out, empty: "No weather warnings for Berlin."};
-      }},
-    viz: {name: "Road closures in Berlin (VIZ Berlin)", every: 60 * MIN, credit: "VIZ Berlin",
-      urls: ["https://api.viz.berlin.de/daten/baustellen_sperrungen.json"],
-      parse: function (js) {
-        var now = berlinYMD(new Date()) + " " + bTime(new Date()), out = [];
-        (js[0].features || []).forEach(function (f) {
-          var p = f.properties || {}, v = p.validity || {};
-          if (!/^(?:Sperrung|Fahrstreifensperrung|Unfall|Gefahr)$/.test(p.subtype || "")) return;
-          var a = deDate(v.from), b = deDate(v.to);
-          if ((a && a > now) || (b && b < now)) return;
-          out.push({k: txt(p.street), t: txt(p.subtype) + ": " + txt(p.street) + (p.section ? " (" + cut(txt(p.section), 90) + ")" : "") + (b ? ", until " + b.slice(8, 10) + "." + b.slice(5, 7) + "." : "")});
-        });
-        out.sort(function (x, y) { return x.k < y.k ? -1 : x.k > y.k ? 1 : 0; });
-        return {items: out.map(function (o) { return o.t; }), empty: "No current closures listed."};
       }},
     autobahn: {name: "Motorway closures and warnings in Berlin (Autobahn GmbH)", every: 60 * MIN, credit: "Autobahn GmbH des Bundes",
       urls: ROADS.reduce(function (a, r) { return a.concat(["closure", "warning"].map(function (s) { return "https://verkehr.autobahn.de/o/autobahn/" + r + "/services/" + s; })); }, []),

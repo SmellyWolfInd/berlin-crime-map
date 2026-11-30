@@ -747,7 +747,7 @@ html, body {
 .leaflet-touch .leaflet-control-zoom-fullscreen.fullscreen-icon.leaflet-fullscreen-on { background-position: 0 100% !important; }
 body.berlin-dark .leaflet-control-zoom-fullscreen.fullscreen-icon { filter: invert(1) hue-rotate(180deg); }
 
-/* Stacked pins: count badge on the top pin; tap spreads them */
+/* Stacked pins: count badge on the top incident; tap spreads them */
 .berlin-stack-badge { position: absolute; top: -7px; right: -9px; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box;
   border-radius: 10px; background: #111827; color: #fff; border: 2px solid #fff; font: 700 11px/16px system-ui, sans-serif;
   text-align: center; pointer-events: none; z-index: 2; }
