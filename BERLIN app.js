@@ -1446,7 +1446,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
     let fields = ["BZR", "Bezirk", "Kieztaten"];
-    let aliases = ["Neighborhood", "Borough", "Neighborhood-level offenses (Kieztaten)"];
+    let aliases = ["Neighborhood", "Borough", "Neighborhood-level offenses"];
     let table = '<table>' +
         String(
         fields.map(
@@ -1945,11 +1945,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Neighborhood: Property damage (all) (2025)" : feature_group_6818cb506bf409f22af1136b284ef635,
                     "Neighborhood: Graffiti / vandalism (2025)" : feature_group_dae58ff06b53726952e2b88dd518fd5e,
                     "Neighborhood: Drug offenses (2025)" : feature_group_a5311dede8e400d37d55ba19a7164d40,
-                    "Neighborhood: Neighborhood-level offenses (Kieztaten) (2025)" : feature_group_be3f3f99477a589183cc485c225adfbb,
+                    "Neighborhood: Neighborhood-level offenses (2025)" : feature_group_be3f3f99477a589183cc485c225adfbb,
                     "Neighborhood: Offense rate per 100k residents 2025" : feature_group_b704b6bddfd1c167b352745a9191cecd,
                     "Central corridor (Tiergarten / Mitte) ~2.5 km + landmark areas (privacy-safe)" : feature_group_0b575151779c2cdce3df74479b422537,
                     "Clayallee Corridor Zone" : feature_group_a95555f0f73c3530776c4b112e8f6236,
-                    "Bicycle theft (open data) \u2014 Planungsraum (~12 months)" : feature_group_69fa3ac2fa0fdf9fddd9f52b5a489abe,
+                    "Bicycle theft (open data) \u2014 planning areas (~12 months)" : feature_group_69fa3ac2fa0fdf9fddd9f52b5a489abe,
                     "Berlin Fire Department incidents (posts to 27 Nov 2026, fetched 30 Nov 2026)" : feature_group_2ebc23d105fed0471d2e25449c39a301,
                     "Crime-burdened areas (kbO)" : feature_group_1832de6e3fa46bf469bb0c7f9db23fcf,
                     "Study radius (Victory Column \u2192 BER)" : feature_group_c243b7d719e8d6783911e88f5d47e7fa,
@@ -2372,7 +2372,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "the hour, where the release gives one, is shown in each incident's popup and in Analytics (hour \u00d7 weekday). Dashed ring = approximate location (borough/street centroid). " +
       "Newest incidents in view get a red halo; red outline = new since the last build; older incidents fade. " +
       (UNDATED ? UNDATED + " incident(s) without a valid date are left off the timeline. " : "All " + PINS.length + " incidents have a valid date. ") +
-      "Coverage varies by month (see Analytics \u2192 listed vs pinned); a quiet month may be a collection gap, not a real drop.";
+      "Coverage varies by month (see Analytics \u2192 listed vs mapped); a quiet month may be a collection gap, not a real drop.";
   }
   function renderTL() {
     if (!tl) return 0;
@@ -2604,14 +2604,14 @@ document.addEventListener("DOMContentLoaded", function () {
       out.push('<text x="' + (lab + bw + 6) + '" y="' + (y + rh / 2) + '" dominant-baseline="central" font-size="' + (narrow ? 11 : 12) + '">' +
         c.pinned + " / " + c.listed + (narrow ? "" : " listed (" + c.rel + " crime-relevant)") +
         (c.gap ? ' <tspan class="cov-gap" font-weight="bold" fill="' + cG + '">' + (narrow ? "gap" : "\u2190 gap") + "</tspan>" : "") +
-        "<title>" + c.m + ": " + c.pinned + " pinned, " + c.listed + " releases listed, " + c.rel + " crime-relevant titles" + (c.gap ? " (still has gaps)" : "") + "</title></text>");
+        "<title>" + c.m + ": " + c.pinned + " mapped, " + c.listed + " releases listed, " + c.rel + " crime-relevant titles" + (c.gap ? " (still has gaps)" : "") + "</title></text>");
     });
     var H = top + COV.length * rh + 4;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("height", H); svg.innerHTML = out.join("");
     var gaps = COV.filter(function (c) { return c.gap; }).map(function (c) { return c.m; });
     $("an-cov-note").textContent = "Dark bar = incidents on the map for that month; light bars = police releases listed in the berlin.de archive " +
       "(" + COV_SRC + ") and the crime-relevant subset (title keyword filter). Months marked \u201cgap\u201d have fewer than " +
-      Math.round(COV_GAP * 100) + "% of crime-relevant releases pinned" + (gaps.length ? ": " + gaps.join(", ") + "." : " (none).") +
+      Math.round(COV_GAP * 100) + "% of crime-relevant releases mapped" + (gaps.length ? ": " + gaps.join(", ") + "." : " (none).") +
       " Not every relevant release is mappable (no location, outside the study circle).";
     return COV;
   }
@@ -3211,9 +3211,9 @@ document.addEventListener("DOMContentLoaded", function () {
   addLayer("police", sw("#2b6cb0") + "Police stations (" + E.police.length + ")",
     pts(E.police, {radius: 6, color: "#fff", weight: 2, fillColor: "#2b6cb0", fillOpacity: 1},
       function (r) { return "<b>Police station: " + esc(r[2]) + "</b><br>" + esc(r[5]) + (r[3] ? ", " + esc(r[3]) : "") + (r[4] ? "<br>Open: " + esc(r[4]) : "") + "<br><small>" + esc(E.src.police) + "</small>"; }));
-  addLayer("meet", sw("#2f855a") + "Emergency meeting points, Kat-Leuchtt\u00fcrme (" + E.meet.length + ")",
+  addLayer("meet", sw("#2f855a") + "Emergency meeting points (" + E.meet.length + ")",
     pts(E.meet, {radius: 6, color: "#fff", weight: 2, fillColor: "#2f855a", fillOpacity: 1},
-      function (r) { return "<b>Emergency meeting point (Katastrophenschutz-Leuchtturm)</b><br>" + esc(r[2]) + "<br>" + esc(r[4]) + ", " + esc(r[3]) +
+      function (r) { return "<b>Emergency meeting point (civil protection)</b><br>" + esc(r[2]) + "<br>" + esc(r[4]) + ", " + esc(r[3]) +
         "<br><small>Staffed in a major emergency (e.g. long power cut). " + esc(E.src.meet) + "</small>"; }));
   addLayer("stations", sw("#4a5568") + "U-Bahn / S-Bahn stations (" + E.stations.length + ")",
     pts(E.stations, {radius: 3.5, color: "#1a202c", weight: 1, fillColor: "#e2e8f0", fillOpacity: 1},
@@ -3374,7 +3374,7 @@ document.addEventListener("DOMContentLoaded", function () {
     h.push("<h3>Year on year: incidents per month vs the same month a year earlier</h3>");
     h.push('<div class="p3-scroll"><table class="p3-tab" id="p3-yoy"><thead><tr><th>Month</th><th>Incidents</th><th>Year earlier</th><th>Incidents</th><th>Change</th></tr></thead><tbody>' +
       T.yoy.map(function (r) { var d = r.n - r.prev; return '<tr data-m="' + esc(r.m) + '" data-n="' + r.n + '" data-prev="' + r.prev + '"><td>' + esc(mfmt(r.m)) + "</td><td>" + r.n + "</td><td>" + esc(mfmt(r.prev_m)) + "</td><td>" + r.prev + "</td><td>" + (d > 0 ? "+" : "") + d + "</td></tr>"; }).join("") +
-      '</tbody></table></div><div class="an-note">OSINT incident counts depend on how many releases were collected per month (see the listed-vs-pinned chart); not a crime rate.</div>');
+      '</tbody></table></div><div class="an-note">OSINT incident counts depend on how many releases were collected per month (see the listed-vs-mapped chart); not a crime rate.</div>');
     h.push("<h3>Trends: corridor incidents by hour \u00d7 weekday (all dates)</h3>");
     h.push(heatTable(T.corr_heat.map(function (r, i) { return {h: WD[i], v: r}; }), Array.apply(null, Array(24)).map(function (_, i) { return (i < 10 ? "0" : "") + i; }), null, "Corridor incidents by hour and weekday"));
     h.push('<div class="an-note">' + T.corr_heat_n + " corridor incidents with a reported time; " + T.corr_heat_unknown + " without a time are left out.</div>");
@@ -3563,6 +3563,41 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function txt(v) { return strip(String(v == null ? "" : v).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()); }
   function cut(t, n) { return t.length > n ? t.slice(0, n - 1) + "\u2026" : t; }
+  // 30.11b English-only rule: the feeds publish German text; show English only.
+  // DWD: English event name from the warning type (EVENT, else the English EC_GROUP codes), never the German HEADLINE.
+  var DWD_EV = {"FROST": "frost", "STRENGER FROST": "severe frost", "GL\u00c4TTE": "icy surfaces", "GLATTEIS": "black ice",
+    "STURMB\u00d6EN": "storm gusts", "SCHWERE STURMB\u00d6EN": "severe storm gusts", "WINDB\u00d6EN": "wind gusts", "ORKANB\u00d6EN": "hurricane-force gusts",
+    "ORKANARTIGE B\u00d6EN": "near-hurricane-force gusts", "EXTREME ORKANB\u00d6EN": "extreme hurricane-force gusts", "STURM": "gale",
+    "GEWITTER": "thunderstorms", "STARKES GEWITTER": "strong thunderstorms", "SCHWERES GEWITTER": "severe thunderstorms",
+    "STARKREGEN": "heavy rain", "HEFTIGER STARKREGEN": "very heavy rain", "EXTREM HEFTIGER STARKREGEN": "extremely heavy rain",
+    "DAUERREGEN": "persistent rain", "ERGIEBIGER DAUERREGEN": "heavy persistent rain", "SCHNEEFALL": "snowfall", "LEICHTER SCHNEEFALL": "light snowfall",
+    "STARKER SCHNEEFALL": "heavy snowfall", "SCHNEEVERWEHUNG": "snow drifts", "NEBEL": "fog", "HITZE": "heat", "STARKE HITZE": "severe heat",
+    "EXTREME HITZE": "extreme heat", "UV-INDEX": "high UV index", "TAUWETTER": "thaw", "FROST UND GL\u00c4TTE": "frost and icy surfaces"};
+  var DWD_GROUP = {THUNDERSTORM: "thunderstorms", WIND: "wind", TORNADO: "tornado", RAIN: "heavy rain", HAIL: "hail", SNOWFALL: "snowfall",
+    SNOWDRIFT: "snow drifts", FOG: "fog", FROST: "frost", GLAZE: "glaze ice", ICE: "icy surfaces", THAW: "thaw", POWERLINEVIBRATION: "power-line icing",
+    UV: "high UV index", HEAT: "heat"};
+  function dwdEvent(p) {
+    var ev = String(p.EVENT || "").trim().toUpperCase();
+    if (DWD_EV[ev]) return DWD_EV[ev];
+    var g = String(p.EC_GROUP || "").split(";").map(function (x) { return DWD_GROUP[x.trim().toUpperCase()]; }).filter(Boolean);
+    return g.length ? g.join(" and ") : "weather";
+  }
+  // Autobahn: a small glossary for the generic road words; place names stay. If German is left, show a generic line.
+  var AB_WORDS = [[/\bRiFa\b/g, "towards"], [/\baus Richtung\b/g, "from the direction of"], [/\bFahrtrichtung\b/g, "direction"],
+    [/\bRichtung\b/g, "direction"], [/\bAbfahrt von der\b/g, "exit from the"], [/\bAuffahrt auf die\b/g, "entry onto the"], [/\bnach\b/g, "to"],
+    [/\bzwischen\b/g, "between"], [/\bund\b/g, "and"], [/\bNeubau\b/g, "new construction:"], [/\bBauwerksarbeiten\b/g, "structural works"],
+    [/\bBr\u00fcckenarbeiten\b/g, "bridge works"], [/\bFahrbahninstandsetzung\b/g, "carriageway repairs"], [/\bFahrbahnerneuerung\b/g, "carriageway renewal"],
+    [/\bVerkehrsmeldung\b/g, "traffic report"], [/\bVollsperrung\b/g, "full closure"], [/\bSperrung\b/g, "closure"], [/\bgesperrt\b/g, "closed"],
+    [/\bBaustelle\b/g, "roadworks"], [/\bArbeiten\b/g, "works"], [/\bWartungsarbeiten\b/g, "maintenance works"], [/\bReinigungsarbeiten\b/g, "cleaning works"],
+    [/\bM\u00e4harbeiten\b/g, "mowing works"], [/\bMarkierungsarbeiten\b/g, "road-marking works"], [/\bUnfall\b/g, "accident"], [/\bStau\b/g, "congestion"],
+    [/\bFahrstreifen\b/g, "lane"], [/\bFahrbahn\b/g, "carriageway"], [/\bAusfahrt\b/g, "exit"], [/\bEinfahrt\b/g, "entry"], [/\bAuffahrt\b/g, "entry"],
+    [/\bAS\b/g, "junction"], [/\bAD\b/g, "motorway junction"], [/\bAK\b/g, "motorway interchange"], [/\bDreieck\b/g, "Dreieck"],
+    [/\bH\u00f6he\b/g, "near"], [/\bnachts\b/g, "at night"], [/\bPanne\b/g, "breakdown"], [/\bGefahr\b/g, "hazard"], [/\bFalschfahrer\b/g, "wrong-way driver"]];
+  var DE_LEFT = /(?:^|[^\p{L}])(?:[a-z\u00e4\u00f6\u00fc\u00df]*[\u00e4\u00f6\u00fc\u00df][a-z\u00e4\u00f6\u00fc\u00df]*|der|die|das|den|dem|des|aus|von|bis|auf|bei|zur|zum|mit|wegen|ab|im|am|ein|eine|wird|ist|sind|f\u00fcr|\p{Lu}\p{Ll}+(?:ung|ungen|arbeiten|meldung|bau|keit|heit|schaft))(?![\p{L}])/u;
+  function abEnglish(t) {
+    AB_WORDS.forEach(function (w) { t = t.replace(w[0], w[1]); });
+    return t;
+  }
   function bTime(d) { return d.toLocaleTimeString("en-GB", {timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit"}); }
   function bDay(d) { return d.toLocaleDateString("en-GB", {timeZone: "Europe/Berlin", weekday: "short", day: "numeric", month: "short"}); }
   function berlinYMD(d) {
@@ -3573,16 +3608,16 @@ document.addEventListener("DOMContentLoaded", function () {
   function inBerlin(la, lo) { return la > 52.33 && la < 52.68 && lo > 13.08 && lo < 13.77; }
   var ROADS = ["A100", "A103", "A111", "A113", "A114", "A115", "A117"];
   var FEEDS = {
-    dwd: {name: "Weather warnings for Berlin (Deutscher Wetterdienst)", every: 10 * MIN, credit: "Quelle: Deutscher Wetterdienst",
+    dwd: {name: "Weather warnings for Berlin (Deutscher Wetterdienst)", every: 10 * MIN, credit: "Deutscher Wetterdienst",
       urls: ["https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=dwd:Warnungen_Landkreise" +
-        "&outputFormat=application/json&propertyName=AREADESC,EVENT,SEVERITY,HEADLINE,ONSET,EXPIRES&CQL_FILTER=" + encodeURIComponent("GC_STATE='BE'")],
+        "&outputFormat=application/json&propertyName=AREADESC,EVENT,EC_GROUP,SEVERITY,ONSET,EXPIRES&CQL_FILTER=" + encodeURIComponent("GC_STATE='BE'")],
       parse: function (js) {
         var seen = {}, out = [];
         (js[0].features || []).forEach(function (f) {
           var p = f.properties || {}, k = p.EVENT + "|" + p.ONSET + "|" + p.EXPIRES;
           if (seen[k]) return; seen[k] = 1;
           var ex = p.EXPIRES ? new Date(p.EXPIRES) : null;
-          out.push(txt(p.SEVERITY) + ": " + txt(p.HEADLINE) + (ex && !isNaN(ex) ? " (until " + bDay(ex) + " " + bTime(ex) + ")" : ""));
+          out.push(txt(p.SEVERITY) + ": official warning of " + dwdEvent(p) + (ex && !isNaN(ex) ? " (until " + bDay(ex) + " " + bTime(ex) + ")" : ""));
         });
         return {items: out, empty: "No weather warnings for Berlin."};
       }},
@@ -3596,24 +3631,28 @@ document.addEventListener("DOMContentLoaded", function () {
             var co = c.coordinate || {}, la = parseFloat(co.lat), lo = parseFloat(co.long);
             if (seen[c.identifier] || String(c.future) === "true" || String(c.future) === "True" || !inBerlin(la, lo)) return;
             seen[c.identifier] = 1;
-            out.push(txt(c.title) + (c.subtitle ? " \u2014 " + txt(c.subtitle) : ""));  // generic text only: no geometry, no route advice
+            var road = (String(c.title || "").match(/^A\d+/) || [""])[0], kind = j.closure ? "closure" : "warning";
+            var line = abEnglish(txt(c.title) + (c.subtitle ? " \u2014 " + txt(c.subtitle) : ""));
+            out.push(DE_LEFT.test(line) ? (road ? road + ": " : "") + kind + " (details in German on the source site)" : line);  // generic text only: no geometry, no route advice
           });
         });
         out.sort();
         return {items: out, empty: "No motorway closures or warnings in Berlin."};
       }},
-    assembly: {name: "Registered assemblies, next 7 days (Polizei Berlin)", every: 6 * 60 * MIN, credit: "Polizei Berlin, Versammlungsbeh\u00f6rde",
+    assembly: {name: "Registered assemblies, next 7 days (Polizei Berlin)", every: 6 * 60 * MIN, credit: "Polizei Berlin, assembly authority",
       urls: ["https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/index.php/index/all.json?q="],
       parse: function (js) {
         var today = berlinYMD(new Date()), end = berlinYMD(new Date(Date.now() + 6 * 864e5)), out = [];
         (js[0].index || []).forEach(function (r) {
           var d = deDate(r.datum); if (!d || d < today || d > end) return;
           var place = (hnOK() ? txt(r.strasse_nr) : "") || (r.aufzugsstrecke ? "march" : "");  // fail closed: no address without the patterns
-          out.push({k: d + " " + (r.von || ""), t: d.slice(8, 10) + "." + d.slice(5, 7) + ". " + txt(r.von) + "\u2013" + txt(r.bis) + ": " + cut(txt(r.thema), 140) +
+          // 30.11b: the topic is free German text (no offline translation in the browser) -> not shown; see the source list
+          out.push({k: d + " " + (r.von || ""), t: d.slice(8, 10) + "." + d.slice(5, 7) + ". " + txt(r.von) + "\u2013" + txt(r.bis) + ": assembly" +
             (place ? " \u2014 " + cut(place, 60) : "") + (r.plz ? " (" + txt(r.plz) + ")" : "") + (r.aufzugsstrecke ? " [march]" : "")});
         });
         out.sort(function (x, y) { return x.k < y.k ? -1 : x.k > y.k ? 1 : 0; });
-        return {items: out.map(function (o) { return o.t; }), empty: "No assemblies registered for the next 7 days."};
+        return {items: out.map(function (o) { return o.t; }), empty: "No assemblies registered for the next 7 days.",
+          note: "Topics are published in German on the Polizei Berlin list and are not shown here."};
       }}
   };
   Object.keys(FEEDS).forEach(function (k) { if (!(CFG.flags || {})[k]) delete FEEDS[k]; });
@@ -3631,6 +3670,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return '<div class="p3-feed" id="p3-feed-' + k + '" data-state="' + (s.error ? "unavailable" : s.last ? "ok" : "loading") + '" data-n="' + s.items.length + '">' +
         "<h4>" + esc(f.name) + '</h4><div class="an-note p3-feed-status">' + lab + " \u00b7 Source: " + esc(f.credit) + "</div>" +
         (s.last && !s.items.length ? '<div class="an-note">' + esc(s.empty) + "</div>" : "") +
+        (s.note && s.items.length ? '<div class="an-note">' + esc(s.note) + "</div>" : "") +
         "<ul>" + s.items.slice(0, 40).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
         (s.items.length > 40 ? '<div class="an-note">\u2026 and ' + (s.items.length - 40) + " more.</div>" : "") + "</div>";
     }).join("");
@@ -3664,7 +3704,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return seq(f.urls).then(function (r) {
       if (r.fails === f.urls.length) throw new Error(r.res.lastErr || "network error");
       var p = f.parse(r.res);
-      s.items = p.items; s.empty = p.empty; s.error = ""; s.partial = r.fails; s.lastAt = Date.now(); s.last = bTime(new Date());
+      s.items = p.items; s.empty = p.empty; s.note = p.note || ""; s.error = ""; s.partial = r.fails; s.lastAt = Date.now(); s.last = bTime(new Date());
     }).catch(function (e) {
       var m = (e && e.message) || "";
       s.error = /^(?:HTTP \d+|bad data|timeout|network error)$/.test(m) ? m : (e && e.name === "SyntaxError") || e instanceof TypeError ? "bad data" : "network error";

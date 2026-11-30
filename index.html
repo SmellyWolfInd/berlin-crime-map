@@ -37,7 +37,7 @@
           Scope: circle centered on <b>Victory Column</b> out to <b>BER</b>
           (~19.5 km; 137 neighborhoods / BZR).<br>
           Basemap: <b>Esri World Light Gray Base</b> (no API key).<br>
-          Incidents = <b>anecdotal OSINT</b> (auto Polizeimeldungen + hand merge; X not used), filtered by age checkboxes (last 12 months on by default; older incidents toggle in the layer menu) and the <b>Crime types</b> filter. <b>Timeline</b> view animates incidents by date. Extra layers: central corridor (Tiergarten / Mitte, default off), bicycle theft, Fire Department, kbO. Landmarks = Victory Column / BER / Brandenburger Tor.
+          Incidents = <b>anecdotal OSINT</b> (auto-ingested police press releases + hand merge; X not used), filtered by age checkboxes (last 12 months on by default; older incidents toggle in the layer menu) and the <b>Crime types</b> filter. <b>Timeline</b> view animates incidents by date. Extra layers: central corridor (Tiergarten / Mitte, default off), bicycle theft, Fire Department, kbO. Landmarks = Victory Column / BER / Brandenburger Tor.
         </div>
       </details>
     </div>
@@ -45,7 +45,7 @@
       <details class="berlin-legend" open>
         <summary>Legend</summary>
         <div class="panel-body">
-          ■ Neighborhood fill = official Crime Atlas figures; default: all offenses per 100k residents (case-count layers per offense type in the layer menu); one colour scale (light = low, dark blue = high)<br>
+          ■ Neighborhood fill = official Crime Atlas figures, off by default (turn on the offense-rate layer or a case-count layer per offense type in the layer menu); one colour scale (light = low, dark blue = high)<br>
           <i class="fas fa-monument"></i> <i class="fas fa-plane"></i> <i class="fas fa-flag"></i> Landmarks = Victory Column / BER / Brandenburger Tor<br>
           <b>Incident color (recency vs 2026-11-30; last 12 months shown by default, older incidents via layer menu):</b><br>
           &nbsp;&nbsp;<span style="color:#d9534f">■</span> red = last 7 days<br>
@@ -150,15 +150,15 @@
     <h3>Where: incidents per borough per month</h3>
     <div id="an-boro-box"><div class="boro-frame"><svg id="an-boro-lab" aria-hidden="true"></svg><div id="an-boro-scroll"><svg id="an-boro" role="img" aria-label="Incidents per borough per month"></svg></div><svg id="an-boro-tot" aria-hidden="true"></svg></div><div id="an-tip" role="tooltip" hidden></div></div>
     <div class="an-note">OSINT incident counts, not crime rates: they reflect which police releases were collected
-      (coverage per month: see the listed-vs-pinned chart below) and are not adjusted for population. Use the neighborhood fills
+      (coverage per month: see the listed-vs-mapped chart below) and are not adjusted for population. Use the neighborhood fills
       (official Crime Atlas) for rates.</div>
-    <h3>Coverage: police releases listed vs pinned, per month</h3>
-    <div id="an-cov-box"><svg id="an-cov" role="img" aria-label="Police releases listed versus pinned per month"></svg></div>
+    <h3>Coverage: police releases listed vs mapped, per month</h3>
+    <div id="an-cov-box"><svg id="an-cov" role="img" aria-label="Police releases listed versus mapped per month"></svg></div>
     <div class="an-note" id="an-cov-note"></div>
   </div>
 </div>
 
 <div class="folium-map" id="map_48f0769d618c5b3669fcdd5c4e0dca28" ></div>
-<script src="BERLIN%20boot.js?v=c0d3b8cfe3"></script>
+<script src="BERLIN%20boot.js?v=6e497bdb14"></script>
 </body>
 </html>
