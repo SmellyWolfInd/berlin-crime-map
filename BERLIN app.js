@@ -1950,7 +1950,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Central corridor (Tiergarten / Mitte) ~2.5 km + landmark areas (privacy-safe)" : feature_group_0b575151779c2cdce3df74479b422537,
                     "Clayallee Corridor Zone" : feature_group_a95555f0f73c3530776c4b112e8f6236,
                     "Bicycle theft (open data) \u2014 planning areas (~12 months)" : feature_group_69fa3ac2fa0fdf9fddd9f52b5a489abe,
-                    "Berlin Fire Department incidents (posts to 27 Nov 2026, fetched 30 Nov 2026)" : feature_group_2ebc23d105fed0471d2e25449c39a301,
+                    "Berlin Fire Department incidents (posts to 6 Dec 2026, fetched 7 Dec 2026)" : feature_group_2ebc23d105fed0471d2e25449c39a301,
                     "Crime-burdened areas (kbO)" : feature_group_1832de6e3fa46bf469bb0c7f9db23fcf,
                     "Study radius (Victory Column \u2192 BER)" : feature_group_c243b7d719e8d6783911e88f5d47e7fa,
                     "Landmarks (Victory Column / BER / Brandenburger Tor)" : feature_group_3366ab3c25ed5e1d3112d965cb97bdc4,
