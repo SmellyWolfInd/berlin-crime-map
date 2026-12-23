@@ -2448,6 +2448,109 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ---------- analytics ----------
+  var TREND_MIN_DNUM = dnum("2025-07-01");
+  var LUNAR_PHASES = ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous",
+    "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent"];
+  function lunarPhaseDeg(ms) {
+    // Meeus lunar synodic elongation (ecliptic longitude difference Moon - Sun, deg in [0, 360))
+    var jd = ms / 86400000 + 2440587.5;
+    var T = (jd - 2451545.0) / 36525.0, T2 = T * T, T3 = T2 * T, T4 = T3 * T, rad = Math.PI / 180;
+    var D = 297.8501921 + 445267.1114034 * T - 0.0018819 * T2 + T3 / 545868 - T4 / 113065000;
+    var M = 357.5291092 + 35999.0502909 * T - 0.0001536 * T2 + T3 / 24490000;
+    var Mp = 134.9633964 + 477198.8675055 * T + 0.0087414 * T2 + T3 / 69699 - T4 / 14712000;
+    var F = 93.2720950 + 483202.0175233 * T - 0.0036539 * T2 - T3 / 3526000 + T4 / 863310000;
+    var dr = D * rad, mr = M * rad, mpr = Mp * rad, fr = F * rad;
+    var psi = D
+      + 6.288774 * Math.sin(mpr)
+      + 1.274027 * Math.sin(2 * dr - mpr)
+      + 0.658314 * Math.sin(2 * dr)
+      + 0.213618 * Math.sin(2 * mpr)
+      - 0.185116 * Math.sin(mr)
+      - 0.114332 * Math.sin(2 * fr)
+      + 0.058793 * Math.sin(2 * dr - 2 * mpr)
+      + 0.057066 * Math.sin(2 * dr - mr - mpr)
+      + 0.053322 * Math.sin(2 * dr + mpr)
+      + 0.045758 * Math.sin(2 * dr - mr)
+      - 0.040923 * Math.sin(mr - mpr)
+      - 0.034720 * Math.sin(dr)
+      - 0.030383 * Math.sin(mr + mpr)
+      + 0.015327 * Math.sin(2 * dr - 2 * fr)
+      - 1.914602 * Math.sin(mr)
+      - 0.019993 * Math.sin(2 * mr);
+    return ((psi % 360) + 360) % 360;
+  }
+  function lunarPhaseIdx(deg) { return Math.floor(((deg + 22.5) % 360) / 45); }
+  function lunarData() {
+    var counts = [0, 0, 0, 0, 0, 0, 0, 0], total = 0, timed = 0;
+    PINS.forEach(function (p) {
+      if (!pass(p) || p.n === null) return;
+      var hasH = p.h !== null && p.h !== undefined;
+      if (hasH) timed += 1;
+      var ms = p.n * DAY + (hasH ? p.h : 12) * 36e5;
+      counts[lunarPhaseIdx(lunarPhaseDeg(ms))] += 1;
+      total += 1;
+    });
+    var phases = LUNAR_PHASES.map(function (name, idx) {
+      var c = counts[idx], pct = total ? (100 * c / total) : 0;
+      return {idx: idx, name: name, count: c, pct: Math.round(pct * 10) / 10, diff: Math.round((pct - 12.5) * 10) / 10};
+    });
+    return {total: total, timed: timed, phases: phases};
+  }
+  function lunarIconSvg(idx, cx, cy, r, dk) {
+    var lit = dk ? "#f6e05e" : "#2c5282", dark = dk ? "#232831" : "#edf2f7", rim = dk ? "#a0aec0" : "#4a5568";
+    var y0 = cy - r, y1 = cy + r, rx = (r * 0.45).toFixed(2);
+    var base = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + (idx === 4 ? lit : dark) + '" stroke="' + rim + '" stroke-width="1"/>';
+    if (idx === 0 || idx === 4) return base;
+    if (idx === 1) return base + '<path d="M ' + cx + " " + y0 + " A " + r + " " + r + " 0 0 1 " + cx + " " + y1 + " A " + rx + " " + r + " 0 0 0 " + cx + " " + y0 + ' Z" fill="' + lit + '"/>';
+    if (idx === 2) return base + '<path d="M ' + cx + " " + y0 + " A " + r + " " + r + " 0 0 1 " + cx + " " + y1 + ' Z" fill="' + lit + '"/>';
+    if (idx === 3) return base + '<path d="M ' + cx + " " + y0 + " A " + r + " " + r + " 0 0 1 " + cx + " " + y1 + " A " + rx + " " + r + " 0 0 1 " + cx + " " + y0 + ' Z" fill="' + lit + '"/>';
+    if (idx === 5) return base + '<path d="M ' + cx + " " + y0 + " A " + r + " " + r + " 0 0 0 " + cx + " " + y1 + " A " + rx + " " + r + " 0 0 0 " + cx + " " + y0 + ' Z" fill="' + lit + '"/>';
+    if (idx === 6) return base + '<path d="M ' + cx + " " + y0 + " A " + r + " " + r + " 0 0 0 " + cx + " " + y1 + ' Z" fill="' + lit + '"/>';
+    return base + '<path d="M ' + cx + " " + y0 + " A " + r + " " + r + " 0 0 0 " + cx + " " + y1 + " A " + rx + " " + r + " 0 0 1 " + cx + " " + y0 + ' Z" fill="' + lit + '"/>';
+  }
+  function renderLunar(dk) {
+    var box = $("an-lunar-box"), svg = $("an-lunar"), ld = lunarData();
+    if (!box || !svg) return ld;
+    var W = Math.max(300, box.clientWidth || 600), narrow = W < 600;
+    var lab = narrow ? 124 : 148, txt = narrow ? 86 : 142, rh = 24, top = 4;
+    var bw = Math.max(70, W - lab - txt - 8), mx = 1, exp = ld.total / 8;
+    ld.phases.forEach(function (ph) { if (ph.count > mx) mx = ph.count; });
+    if (exp > mx) mx = exp;
+    var cTrack = dk ? "#232831" : "#edf2f7", cBar = dk ? "#63b3ed" : "#1a365d",
+      cFull = dk ? "#90cdf4" : "#2b6cb0", cRef = dk ? "#a0aec0" : "#718096", out = [];
+    ld.phases.forEach(function (ph, i) {
+      var y = top + i * rh, cy = y + rh / 2, barW = ld.total ? (bw * ph.count / mx) : 0;
+      var sign = ph.diff > 0 ? "+" : "";
+      var labelTxt = narrow
+        ? (ph.count + " (" + ph.pct.toFixed(1) + "%)")
+        : (ph.count + " (" + ph.pct.toFixed(1) + "%, " + sign + ph.diff.toFixed(1) + " pp)");
+      out.push(lunarIconSvg(i, 8, cy, 6, dk));
+      out.push('<text class="lunar-lab" x="20" y="' + cy + '" dominant-baseline="central" font-size="' + (narrow ? 11 : 12) + '">' + esc(ph.name) + "</text>");
+      out.push('<rect class="lunar-track" x="' + lab + '" y="' + (y + 4) + '" width="' + bw + '" height="' + (rh - 8) + '" rx="2" fill="' + cTrack + '"/>');
+      out.push('<rect class="lunar-bar" x="' + lab + '" y="' + (y + 4) + '" width="' + barW + '" height="' + (rh - 8) + '" rx="2" fill="' + (i === 4 ? cFull : cBar) +
+        '" data-phase="' + esc(ph.name) + '" data-n="' + ph.count + '"><title>' +
+        esc(ph.name + ": " + ph.count + " incidents (" + ph.pct.toFixed(1) + "%, " + sign + ph.diff.toFixed(1) + " pp vs 12.5% uniform)") + "</title></rect>");
+      out.push('<text class="lunar-val" x="' + (lab + bw + 6) + '" y="' + cy + '" dominant-baseline="central" font-size="' + (narrow ? 11 : 12) + '">' + esc(labelTxt) + "</text>");
+    });
+    if (ld.total > 0) {
+      var rx = lab + bw * exp / mx;
+      out.push('<line class="lunar-ref" x1="' + rx + '" x2="' + rx + '" y1="' + top + '" y2="' + (top + 8 * rh) +
+        '" stroke="' + cRef + '" stroke-width="1.2" stroke-dasharray="3,3"><title>Uniform 12.5% expectation (' + exp.toFixed(1) + " incidents)</title></line>");
+    }
+    var H = top + 8 * rh + 4;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("height", H);
+    svg.innerHTML = out.join("");
+    var note = $("an-lunar-note");
+    if (note) {
+      note.textContent = ld.total
+        ? ("Astronomical synodic lunar phase (Meeus elongation) from each incident's date and hour (" + ld.timed + " with hour; " +
+           (ld.total - ld.timed) + " using 12:00 UTC). Dashed line = uniform 12.5% expectation (" + exp.toFixed(1) +
+           " incidents per phase). Updates with all active filters; anecdotal OSINT counts only.")
+        : "No incidents match the current filters.";
+    }
+    return ld;
+  }
   function weekdayIdx(n) { return (n + 3) % 7; }  // 0 = Monday
   function ramp(t, dk) {
     var a = dk ? [31, 41, 55] : [241, 245, 249], b = dk ? [99, 179, 237] : [26, 54, 93];
@@ -2465,24 +2568,26 @@ document.addEventListener("DOMContentLoaded", function () {
     return {grid: grid, notime: notime, total: total};
   }
   function boroData() {
-    var m0 = new Date(DMIN * DAY), m1 = new Date(DMAX * DAY);
+    var m0 = new Date(Math.max(DMIN, TREND_MIN_DNUM) * DAY), m1 = new Date(Math.max(DMAX, TREND_MIN_DNUM) * DAY);
     var months = [], y = m0.getUTCFullYear(), m = m0.getUTCMonth();
     while (y < m1.getUTCFullYear() || (y === m1.getUTCFullYear() && m <= m1.getUTCMonth())) {
       months.push([y, m]); m += 1; if (m > 11) { m = 0; y += 1; }
     }
-    var rows = {};
+    var rows = {}, excluded = 0;
     PINS.forEach(function (p) {
       if (!pass(p) || p.n === null) return;
+      if (p.n < TREND_MIN_DNUM) { excluded += 1; return; }
       var b = p.b && p.b.indexOf("/") < 0 ? p.b : "Other / unknown";
       var d = new Date(p.n * DAY);
       var mi = (d.getUTCFullYear() - months[0][0]) * 12 + d.getUTCMonth() - months[0][1];
+      if (mi < 0 || mi >= months.length) return;
       if (!rows[b]) rows[b] = new Array(months.length).fill(0);
       rows[b][mi] += 1;
     });
     var list = Object.keys(rows).map(function (k) {
       return {b: k, c: rows[k], t: rows[k].reduce(function (a, x) { return a + x; }, 0)};
     }).sort(function (a, b) { return b.t - a.t || (a.b < b.b ? -1 : 1); });
-    return {months: months, rows: list};
+    return {months: months, rows: list, excluded: excluded};
   }
   function renderAnalytics() {
     var dk = isDark(), hd = heatData(), i, j, out = [];
@@ -2584,8 +2689,16 @@ document.addEventListener("DOMContentLoaded", function () {
       sc.addEventListener("scroll", hide);
       document.addEventListener("click", function (e) { if (sel && !bsvg.contains(e.target)) hide(); });
     }
+    var bnote = $("an-boro-note");
+    if (bnote) {
+      bnote.textContent = (bd.excluded ? "From Jul 2025 (" + bd.excluded + " earlier " + (bd.excluded === 1 ? "case" : "cases") + " excluded). " : "From Jul 2025. ") +
+        "OSINT incident counts, not crime rates: they reflect which police releases were collected " +
+        "(coverage per month: see the listed-vs-mapped chart below) and are not adjusted for population. Use the neighborhood fills " +
+        "(official Crime Atlas) for rates.";
+    }
+    var lunar = renderLunar(dk);
     var cov = renderCoverage(dk);
-    return {heat: hd, boro: bd, cov: cov};
+    return {heat: hd, lunar: lunar, boro: bd, cov: cov};
   }
   // listed vs pinned per month (all incidents, not filtered: this is a data-coverage view)
   function renderCoverage(dk) {
@@ -2764,6 +2877,9 @@ document.addEventListener("DOMContentLoaded", function () {
     analytics: function () { var r = renderAnalytics(); return {total: r.heat.total, notime: r.heat.notime,
       grid: r.heat.grid, boro: r.boro.rows.map(function (x) { return [x.b, x.t]; }),
       boroCells: r.boro.rows.map(function (x) { return [x.b, x.c]; }),
+      boroExcluded: r.boro.excluded,
+      lunar: r.lunar.phases.map(function (x) { return [x.name, x.count, x.pct]; }),
+      lunarTotal: r.lunar.total,
       months: r.boro.months.map(function (m) { return MON[m[1]] + " \u2019" + String(m[0]).slice(2); })}; },
     hash: hashString,
     theme: function () { return {pref: S.theme, dark: isDark(), tiles: tiles.map(function (l) { return l._url; }).concat(tlTiles ? [tlTiles._url] : [])}; },
@@ -3366,11 +3482,14 @@ document.addEventListener("DOMContentLoaded", function () {
     return h.join("");
   }
   function trendsHtml() {
-    var h = ['<section class="p3-sec" id="p3-trends"><h3>Trends: incidents by type per month (all months, incl. older than 12 months)</h3>'];
+    var h = ['<section class="p3-sec" id="p3-trends"><h3>Trends: incidents by type per month (from Jul 2025)</h3>'];
     var rows = CATS.map(function (c) { return {h: sw(c.color) + esc(c.label), v: T.cat_month[c.id]}; })
       .filter(function (r) { return r.v.some(function (x) { return x; }); });
     h.push(heatTable(rows, T.months.map(mfmt), null, "Incidents by type per month"));
-    h.push('<div class="an-note">' + T.n_pins + " incidents counted, " + T.n_old + " of them older than 12 months (hidden on the map by default, always counted here).</div>");
+    var ex = T.n_excluded_pre_floor || 0;
+    h.push('<div class="an-note">' + (T.n_pins - ex) + " incidents counted from Jul 2025" +
+      (ex ? " (" + ex + " earlier " + (ex === 1 ? "case" : "cases") + " excluded)" : "") +
+      "; " + T.n_old + " incidents in the dataset are older than 12 months (hidden on the map by default).</div>");
     h.push("<h3>Year on year: incidents per month vs the same month a year earlier</h3>");
     h.push('<div class="p3-scroll"><table class="p3-tab" id="p3-yoy"><thead><tr><th>Month</th><th>Incidents</th><th>Year earlier</th><th>Incidents</th><th>Change</th></tr></thead><tbody>' +
       T.yoy.map(function (r) { var d = r.n - r.prev; return '<tr data-m="' + esc(r.m) + '" data-n="' + r.n + '" data-prev="' + r.prev + '"><td>' + esc(mfmt(r.m)) + "</td><td>" + r.n + "</td><td>" + esc(mfmt(r.prev_m)) + "</td><td>" + r.prev + "</td><td>" + (d > 0 ? "+" : "") + d + "</td></tr>"; }).join("") +

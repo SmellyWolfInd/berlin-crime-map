@@ -72,7 +72,7 @@
           <b>Crime types</b> (toolbar): show/hide incidents by icon type; also applies to <b>Timeline</b><br>
           <b>Timeline</b> (toolbar): play incidents over time (cumulative or rolling 7/30/90 days)<br>
           <b>Theme</b> (toolbar): System / Light / Dark (dark basemap in Dark)<br>
-          <b>Analytics</b> (toolbar): hour &times; weekday grid, incidents per borough per month<br>
+          <b>Analytics</b> (toolbar): hour &times; weekday grid, lunar cycle, incidents per borough per month<br>
           <b>Search</b>, <b>Corridor only</b>, <b>New</b> (red glow = new since last build) filter all views; <b>Copy link</b> saves the exact view<br>
           <b>Central corridor (Tiergarten / Mitte)</b> (layer or <b>Corridor only</b> button): ~2.5 km area plus landmark areas (Tiergarten, Bundestag/Reichstag, Pariser Platz / Brandenburger Tor, Leipziger Platz, Potsdamer Platz; dashed purple); area names only; default off
         </div>
@@ -147,9 +147,12 @@
     <h3>When: hour of day &times; weekday</h3>
     <div id="an-heat-box"><svg id="an-heat" role="img" aria-label="Incidents by hour and weekday"></svg></div>
     <div class="an-note" id="an-heat-note"></div>
+    <h3>Lunar cycle: incidents by Moon phase</h3>
+    <div id="an-lunar-box"><svg id="an-lunar" role="img" aria-label="Incidents by lunar phase"></svg></div>
+    <div class="an-note" id="an-lunar-note"></div>
     <h3>Where: incidents per borough per month</h3>
     <div id="an-boro-box"><div class="boro-frame"><svg id="an-boro-lab" aria-hidden="true"></svg><div id="an-boro-scroll"><svg id="an-boro" role="img" aria-label="Incidents per borough per month"></svg></div><svg id="an-boro-tot" aria-hidden="true"></svg></div><div id="an-tip" role="tooltip" hidden></div></div>
-    <div class="an-note">OSINT incident counts, not crime rates: they reflect which police releases were collected
+    <div class="an-note" id="an-boro-note">OSINT incident counts, not crime rates: they reflect which police releases were collected
       (coverage per month: see the listed-vs-mapped chart below) and are not adjusted for population. Use the neighborhood fills
       (official Crime Atlas) for rates.</div>
     <h3>Coverage: police releases listed vs mapped, per month</h3>
@@ -159,6 +162,6 @@
 </div>
 
 <div class="folium-map" id="map_48f0769d618c5b3669fcdd5c4e0dca28" ></div>
-<script src="BERLIN%20boot.js?v=9cd6dcc51f"></script>
+<script src="BERLIN%20boot.js?v=9808035414"></script>
 </body>
 </html>
