@@ -5,7 +5,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="data:,">
   <link rel="manifest" href="BERLIN%20manifest.webmanifest">
-  <meta name="theme-color" content="#081d58">
+  <meta name="theme-color" content="#0b0f14">
   <meta charset="utf-8">
     <title>Berlin Crime Map — police reports + Crime Atlas</title>
     <meta name="description" content="Berlin police reports (last 12 months) and Crime Atlas neighbourhood counts.">
@@ -13,15 +13,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="BERLIN%20vendor-leaflet.css?v=89f66625bf">
   <link rel="stylesheet" href="BERLIN%20vendor-bootstrap.css?v=2143941c03">
-  <link rel="stylesheet" href="BERLIN%20vendor-fontawesome.css?v=137b1cf3ce">
-  <link rel="stylesheet" href="BERLIN%20vendor-fa-solid.css?v=21db79f9a5">
-  <link rel="stylesheet" href="BERLIN%20vendor-awesome-markers.css?v=c97fa2134d">
-  <link rel="stylesheet" href="BERLIN%20vendor-awesome-rotate.css?v=35aaa393c0">
   <link rel="stylesheet" href="BERLIN%20vendor-fullscreen.css?v=8c5a942008">
   <link rel="stylesheet" href="BERLIN%20vendor-minimap.css?v=17f3ff10a5">
-  <link rel="stylesheet" href="BERLIN%20app.css?v=95601c2f72">
+  <link rel="stylesheet" href="BERLIN%20app.css?v=9dcc4a5dd7">
   <script src="BERLIN%20vendor-leaflet.js?v=db49d009c8"></script>
-  <script src="BERLIN%20vendor-awesome-markers.js?v=8b0382d98e"></script>
   <script src="BERLIN%20vendor-fullscreen.js?v=0269d641bd"></script>
   <script src="BERLIN%20vendor-minimap.js?v=d28d76fb31"></script>
 </head>
@@ -36,45 +31,54 @@
           <b>No address-level all-crime points published.</b><br>
           Scope: circle centered on <b>Victory Column</b> out to <b>BER</b>
           (~19.5 km; 137 neighborhoods / BZR).<br>
-          Basemap: <b>Esri World Light Gray Base</b> (no API key).<br>
-          Incidents = <b>anecdotal OSINT</b> (auto-ingested police press releases + hand merge; X not used), filtered by age checkboxes (last 12 months on by default; older incidents toggle in the layer menu) and the <b>Crime types</b> filter. <b>Timeline</b> view animates incidents by date. Extra layers: central corridor (Tiergarten / Mitte, default off), bicycle theft, Fire Department, kbO. Landmarks = Victory Column / BER / Brandenburger Tor.
+          Basemap: <b>Esri World Light Gray Base / World Dark Gray Base</b> (no API key).<br>
+          Incidents = <b>anecdotal OSINT</b> (auto-ingested police press releases + hand merge; X not used), filtered by age checkboxes (last 12 months on by default; older incidents toggle in the layer menu) and the <b>Types</b> filter. <b>Timeline</b> view animates incidents by date. Extra layers: central corridor (Tiergarten / Mitte, default off), bicycle theft, Fire Department, kbO. Landmarks = Victory Column / BER / Brandenburger Tor.
         </div>
       </details>
     </div>
+    <button type="button" id="berlin-sheet-peek" aria-expanded="false" aria-controls="berlin-legend-slot"><span>Legend &amp; overview</span><span id="rail-peek-counts"></span></button>
     <div id="berlin-legend-slot">
       <details class="berlin-legend" open>
-        <summary>Legend</summary>
+        <summary>Legend &amp; overview</summary>
         <div class="panel-body">
-          ■ Neighborhood fill = official Crime Atlas figures, off by default (turn on the offense-rate layer or a case-count layer per offense type in the layer menu); one colour scale (light = low, dark blue = high)<br>
-          <i class="fas fa-monument"></i> <i class="fas fa-plane"></i> <i class="fas fa-flag"></i> Landmarks = Victory Column / BER / Brandenburger Tor<br>
-          <b>Incident color (recency vs 2026-12-28; last 12 months shown by default, older incidents via layer menu):</b><br>
-          &nbsp;&nbsp;<span style="color:#d9534f">■</span> red = last 7 days<br>
-          &nbsp;&nbsp;<span style="color:#f0ad4e">■</span> orange = days 8–30<br>
-          &nbsp;&nbsp;<span style="color:#c9a227">■</span> yellow/gold = days 31–90<br>
-          &nbsp;&nbsp;<span style="color:#5cb85c">■</span> green = days 91–180<br>
-          &nbsp;&nbsp;<span style="color:#337ab7">■</span> blue = days 181–365<br>
-          &nbsp;&nbsp;<span style="color:#6f42c1">■</span> purple = older than 365 days<br>
-          <b>Incident icons (Font Awesome Classic):</b><br>
-          &nbsp;&nbsp;<i class="fas fa-skull"></i> skull = homicide / attempted homicide<br>
-          &nbsp;&nbsp;<i class="fas fa-gun"></i> gun = shooting / firearm<br>
-          &nbsp;&nbsp;<i class="fas fa-mask"></i> mask = armed robbery<br>
-          &nbsp;&nbsp;<i class="fas fa-knife"></i> knife = stabbing<br>
-          &nbsp;&nbsp;<i class="fas fa-people-robbery"></i> people-robbery = robbery / burglary<br>
-          &nbsp;&nbsp;<i class="fas fa-fire"></i> fire = arson / fire<br>
-          &nbsp;&nbsp;<i class="fas fa-explosion"></i> explosion = pyrotechnics / explosives<br>
-          &nbsp;&nbsp;<i class="fas fa-bomb"></i> bomb = terrorism<br>
-          &nbsp;&nbsp;<i class="fas fa-bolt-lightning"></i> bolt-lightning = infrastructure incident<br>
-          &nbsp;&nbsp;<i class="fas fa-warning"></i> warning = threat<br>
-          &nbsp;&nbsp;<i class="fas fa-heartbeat"></i> heartbeat = ambulance / medical<br>
-          &nbsp;&nbsp;<i class="fas fa-exclamation"></i> exclamation = other<br>
-          &nbsp;&nbsp;<i class="fas fa-fire"></i> / <i class="fas fa-heartbeat"></i> orange incidents = Fire Department posts (fire / rescue; layer menu, default off)<br>
-          Grey halo = approximate location (street centre / area); <i>rough</i> incidents (borough centre, street not given) are never counted in the corridor<br>
-          <b>Crime types</b> (toolbar): show/hide incidents by icon type; also applies to <b>Timeline</b><br>
-          <b>Timeline</b> (toolbar): play incidents over time (cumulative or rolling 7/30/90 days)<br>
-          <b>Theme</b> (toolbar): System / Light / Dark (dark basemap in Dark)<br>
-          <b>Analytics</b> (toolbar): hour &times; weekday grid, lunar cycle, incidents per borough per month<br>
-          <b>Search</b>, <b>Corridor only</b>, <b>New</b> (red glow = new since last build) filter all views; <b>Copy link</b> saves the exact view<br>
-          <b>Central corridor (Tiergarten / Mitte)</b> (layer or <b>Corridor only</b> button): ~2.5 km area plus landmark areas (Tiergarten, Bundestag/Reichstag, Pariser Platz / Brandenburger Tor, Leipziger Platz, Potsdamer Platz; dashed purple); area names only; default off
+          <div class="rail-sec">
+            <h3>Incident recency <em>ref 2026-12-28</em></h3>
+            <div id="rail-recency">
+              <div class="rail-row"><span class="rail-dot" style="background:var(--r7)"></span>Last 7 days<span class="rail-cnt" id="rc-r7">-</span></div>
+              <div class="rail-row"><span class="rail-dot" style="background:var(--r30)"></span>Days 8–30<span class="rail-cnt" id="rc-r30">-</span></div>
+              <div class="rail-row"><span class="rail-dot" style="background:var(--r90)"></span>Days 31–90<span class="rail-cnt" id="rc-r90">-</span></div>
+              <div class="rail-row"><span class="rail-dot" style="background:var(--r180)"></span>Days 91–180<span class="rail-cnt" id="rc-r180">-</span></div>
+              <div class="rail-row"><span class="rail-dot" style="background:var(--r365)"></span>Days 181–365<span class="rail-cnt" id="rc-r365">-</span></div>
+              <div class="rail-row"><span class="rail-dot" style="background:var(--old)"></span>Older than 365 days<span class="rail-cnt" id="rc-old">-</span></div>
+            </div>
+          </div>
+          <div class="rail-sec">
+            <h3>Severity &amp; symbols</h3>
+            <div class="rail-row"><span class="rail-sev rail-sev-3"></span>High: homicide, shooting, stabbing, explosives, terrorism</div>
+            <div class="rail-row"><span class="rail-sev rail-sev-2"></span>Medium: robbery, arson, threat</div>
+            <div class="rail-row"><span class="rail-sev rail-sev-1"></span>Lower: other, medical, infrastructure</div>
+            <div class="rail-row"><span class="rail-dot hollow"></span>Dashed ring: approximate location</div>
+            <div class="rail-row"><span class="rail-dot halo"></span>Pulsing ring: new since last build</div>
+            <div class="rail-row"><span class="rail-badge">3</span>Count badge: incidents at same spot (tap to spread)</div>
+            <div class="rail-row"><span class="rail-dot" style="background:var(--fw)"></span>Fire Department post (layer menu, default off)</div>
+            <div class="rail-row"><span class="rail-dia"></span>Landmark: Victory Column / BER / Brandenburger Tor</div>
+            <div class="rail-row"><span class="rail-zline"></span>Clayallee Corridor Zone</div>
+          </div>
+          <div class="rail-sec">
+            <h3>Incidents per week <em>last 26 weeks</em></h3>
+            <svg id="rail-spark" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="Incidents per week"></svg>
+          </div>
+          <div class="rail-sec">
+            <h3>By type <em>on map</em></h3>
+            <div id="rail-types"></div>
+          </div>
+          <div class="rail-sec">
+            <h3>Latest incidents</h3>
+            <div id="rail-latest"></div>
+          </div>
+          <div class="rail-sec rail-note">
+            Neighborhood fill = official Crime Atlas figures, off by default (turn on the offense-rate layer or a case-count layer in the layer menu). Rough borough-centre incidents are never counted in the corridor.
+          </div>
         </div>
       </details>
     </div>
@@ -84,7 +88,7 @@
   <div class="tb-rows">
   <div class="tb-row tb-row1">
     <button type="button" id="btn-view-map" class="active" aria-pressed="true">Map</button>
-    <button type="button" id="btn-view-tl" aria-pressed="false">&#9654; Timeline</button>
+    <button type="button" id="btn-view-tl" aria-pressed="false">Timeline</button>
     <button type="button" id="btn-view-an" aria-pressed="false">Analytics</button>
     <span class="tb-sep"></span>
     <button type="button" id="btn-types" aria-expanded="false" aria-controls="berlin-type-panel">Types <span id="btn-types-n"></span> &#9662;</button>
@@ -92,13 +96,15 @@
     <button type="button" id="btn-zone" class="tb-toggle" aria-pressed="false" title="Show only incidents inside the Clayallee Corridor Zone">Zone only <span id="zone-n">0</span></button>
     <button type="button" id="btn-new" class="tb-toggle" aria-pressed="false" title="Show only incidents new since the last build">New <span id="new-n">0</span></button>
     <button type="button" id="btn-legend" aria-expanded="false">Legend</button>
-    <button type="button" id="btn-link" title="Copy a link to this exact view">&#128279; <span class="tb-long">Copy </span>link</button>
+    <button type="button" id="btn-link" title="Copy a link to this exact view"><span class="tb-long">Copy </span>link</button>
   </div>
   <div class="tb-row tb-row2">
     <input type="search" id="berlin-search" placeholder="Search title, type, borough" aria-label="Search incidents">
-    <label class="tb-theme"><span class="tb-theme-word">Theme</span> <select id="theme-select" aria-label="Colour theme">
-      <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
-    </select></label>
+    <div id="theme-seg" class="tb-theme-seg" role="group" aria-label="Colour theme">
+      <button type="button" data-theme="system" aria-pressed="true">System</button>
+      <button type="button" data-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+    </div>
     <span class="tb-status" id="tb-status"></span>
   </div>
   </div>
@@ -109,7 +115,7 @@
       <button type="button" id="btf-none">None</button>
       <button type="button" id="btf-close">Close</button>
     </div>
-    <div class="btf-head"><span>Type (incident icon)</span><span>on map / total</span></div>
+    <div class="btf-head"><span>Type (severity size)</span><span>on map / total</span></div>
     <div id="btf-list"></div>
     <div class="btf-note">Filters OSINT incidents in all views (main map, corridor layer, Timeline, Analytics),
       together with search, Corridor only and New. "On map" also depends on the incident-age checkboxes in the layer menu.
@@ -120,7 +126,7 @@
   <div id="berlin-tl-map"></div>
   <div id="berlin-tl-controls">
     <div class="tl-row">
-      <button type="button" id="tl-play" aria-label="Play timeline">&#9654; Play</button>
+      <button type="button" id="tl-play" aria-label="Play timeline">Play</button>
       <label>Speed <select id="tl-speed">
         <option value="1">1 day/step</option>
         <option value="3" selected>3 days/step</option>
@@ -144,24 +150,32 @@
 <div id="berlin-an-view" aria-label="Analytics view">
   <div class="an-wrap">
     <div class="an-note" id="an-summary"></div>
-    <h3>When: hour of day &times; weekday</h3>
-    <div id="an-heat-box"><svg id="an-heat" role="img" aria-label="Incidents by hour and weekday"></svg></div>
-    <div class="an-note" id="an-heat-note"></div>
-    <h3>Lunar cycle: incidents by Moon phase</h3>
-    <div id="an-lunar-box"><svg id="an-lunar" role="img" aria-label="Incidents by lunar phase"></svg></div>
-    <div class="an-note" id="an-lunar-note"></div>
-    <h3>Where: incidents per borough per month</h3>
-    <div id="an-boro-box"><div class="boro-frame"><svg id="an-boro-lab" aria-hidden="true"></svg><div id="an-boro-scroll"><svg id="an-boro" role="img" aria-label="Incidents per borough per month"></svg></div><svg id="an-boro-tot" aria-hidden="true"></svg></div><div id="an-tip" role="tooltip" hidden></div></div>
-    <div class="an-note" id="an-boro-note">OSINT incident counts, not crime rates: they reflect which police releases were collected
-      (coverage per month: see the listed-vs-mapped chart below) and are not adjusted for population. Use the neighborhood fills
-      (official Crime Atlas) for rates.</div>
-    <h3>Coverage: police releases listed vs mapped, per month</h3>
-    <div id="an-cov-box"><svg id="an-cov" role="img" aria-label="Police releases listed versus mapped per month"></svg></div>
-    <div class="an-note" id="an-cov-note"></div>
+    <div class="an-card">
+      <h3>When: hour of day &times; weekday</h3>
+      <div id="an-heat-box"><svg id="an-heat" role="img" aria-label="Incidents by hour and weekday"></svg></div>
+      <div class="an-note" id="an-heat-note"></div>
+    </div>
+    <div class="an-card">
+      <h3>Lunar cycle: incidents by Moon phase</h3>
+      <div id="an-lunar-box"><svg id="an-lunar" role="img" aria-label="Incidents by lunar phase"></svg></div>
+      <div class="an-note" id="an-lunar-note"></div>
+    </div>
+    <div class="an-card">
+      <h3>Where: incidents per borough per month</h3>
+      <div id="an-boro-box"><div class="boro-frame"><svg id="an-boro-lab" aria-hidden="true"></svg><div id="an-boro-scroll"><svg id="an-boro" role="img" aria-label="Incidents per borough per month"></svg></div><svg id="an-boro-tot" aria-hidden="true"></svg></div><div id="an-tip" role="tooltip" hidden></div></div>
+      <div class="an-note" id="an-boro-note">OSINT incident counts, not crime rates: they reflect which police releases were collected
+        (coverage per month: see the listed-vs-mapped chart below) and are not adjusted for population. Use the neighborhood fills
+        (official Crime Atlas) for rates.</div>
+    </div>
+    <div class="an-card">
+      <h3>Coverage: police releases listed vs mapped, per month</h3>
+      <div id="an-cov-box"><svg id="an-cov" role="img" aria-label="Police releases listed versus mapped per month"></svg></div>
+      <div class="an-note" id="an-cov-note"></div>
+    </div>
   </div>
 </div>
 
 <div class="folium-map" id="map_48f0769d618c5b3669fcdd5c4e0dca28" ></div>
-<script src="BERLIN%20boot.js?v=f021046c16"></script>
+<script src="BERLIN%20boot.js?v=8a2b05a501"></script>
 </body>
 </html>

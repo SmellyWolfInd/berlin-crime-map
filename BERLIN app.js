@@ -1669,7 +1669,7 @@ document.addEventListener("DOMContentLoaded", function () {
     
             var circle_0928a8356353bdf28b43a5c90e9dc90d = L.circle(
                 [52.4519, 13.2702],
-                {"bubblingMouseEvents": true, "color": "#c05621", "dashArray": "6 4", "dashOffset": null, "fill": true, "fillColor": "#c05621", "fillOpacity": 0.06, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3220.0, "stroke": true, "weight": 1.5}
+                {"bubblingMouseEvents": true, "color": "#4fb3d9", "dashArray": "5 5", "dashOffset": null, "fill": true, "fillColor": "#4fb3d9", "fillOpacity": 0.05, "fillRule": "evenodd", "interactive": false, "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3220.0, "stroke": true, "weight": 1.5}
             ).addTo(feature_group_a95555f0f73c3530776c4b112e8f6236);
         
     
@@ -1968,11 +1968,67 @@ document.addEventListener("DOMContentLoaded", function () {
 
         
 ;
-/* Phase 2: incidents, Fire Department posts and landmarks are built from data (no per-marker code in the page). */
+/* Phase 2: incidents, Fire Department posts and landmarks are built from data (no per-marker code in the page).
+   Visual redesign: flat circle markers (colour = recency, size = severity, dashed ring = approximate location),
+   outlined diamond landmarks, pulsing ring for new incidents (respects prefers-reduced-motion). */
 (function () {
   "use strict";
   var P = window.BERLIN_P2, J = P.J, D = window.BERLIN_DATA;
-  var noTips = P.TOUCH || P.KIOSK;  // hover labels are useless on touch screens and TVs; popups carry the same text
+  var noTips = P.TOUCH || P.KIOSK;
+  var SEV = {
+    skull: 3, gun: 3, knife: 3, explosion: 3, bomb: 3,
+    mask: 2, "people-robbery": 2, fire: 2, warning: 2, "car-burst": 2,
+    heartbeat: 1, "bolt-lightning": 1, exclamation: 1
+  };
+  var REC_MAP = {
+    red: "r7", orange: "r30", beige: "r90", green: "r180", blue: "r365", purple: "old"
+  };
+  var SIZE = { 3: 16, 2: 12, 1: 9 };
+  [3, 2, 1].forEach(function (sev) {
+    document.querySelectorAll(".rail-sev-" + sev).forEach(function (el) {
+      el.style.width = SIZE[sev] + "px";
+      el.style.height = SIZE[sev] + "px";
+      el.style.margin = "0 " + ((SIZE[3] - SIZE[sev]) / 2) + "px";
+    });
+  });
+
+  function makeIcon(spec, opts) {
+    var kind = spec && spec.kind ? spec.kind : "";
+    if (!kind) {
+      if (spec && (spec.icon === "monument" || spec.icon === "plane" || spec.icon === "flag")) kind = "landmark";
+      else if (opts && opts.pinId === undefined && spec && spec.markerColor === "orange") kind = "fw";
+      else kind = "incident";
+    }
+    if (kind === "landmark") {
+      return L.divIcon({
+        className: "berlin-lm-marker",
+        html: '<span class="lm-diamond" aria-hidden="true"></span>',
+        iconSize: [14, 14],
+        iconAnchor: [7, 7]
+      });
+    }
+    if (kind === "fw") {
+      return L.divIcon({
+        className: "berlin-inc-marker berlin-fw-marker",
+        html: '<span class="inc-dot" aria-hidden="true"></span>',
+        iconSize: [11, 11],
+        iconAnchor: [5.5, 5.5]
+      });
+    }
+    var cat = (opts && opts.crimeCat) || (spec && spec.icon) || "exclamation";
+    var sev = (spec && spec.sev) || SEV[cat] || 1;
+    var rec = (spec && spec.rec) || REC_MAP[(spec && spec.markerColor) || "blue"] || "r365";
+    var approx = !!(spec && spec.approx);
+    var sz = SIZE[sev] || 12;
+    var cls = "berlin-inc-marker inc-" + rec + " sev-" + sev + (approx ? " is-approx" : "");
+    return L.divIcon({
+      className: cls,
+      html: '<span class="inc-pulse" aria-hidden="true"></span><span class="inc-dot" aria-hidden="true"></span>',
+      iconSize: [sz, sz],
+      iconAnchor: [sz / 2, sz / 2]
+    });
+  }
+
   function onClick(e) {
     if (window.BerlinStacks && window.BerlinStacks.onClick(this, e)) return;
     this._openPopup(e);
@@ -1989,14 +2045,14 @@ document.addEventListener("DOMContentLoaded", function () {
       o.interactive = false;
       l = L.circleMarker([s.la, s.lo], o);
     } else {
-      o.icon = L.AwesomeMarkers.icon(s.i);
+      o.icon = makeIcon(s.i, o);
       o.keyboard = true;
       if (s.a) o.berlinLabel = s.a;
       l = L.marker([s.la, s.lo], o);
       l.on("add", label);
     }
     if (s.p) {
-      l.bindPopup(s.p, {maxWidth: 360, autoPanPadding: [12, 12]});
+      l.bindPopup(s.p, {maxWidth: 360, autoPanPaddingTopLeft: [80, 24], autoPanPaddingBottomRight: [16, 16]});
       if (!s.c) { l.off("click", l._openPopup, l); l.on("click", onClick); }
     }
     if (s.t && !noTips && !s.c) l.bindTooltip(s.t, {sticky: true});
@@ -2049,6 +2105,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var NEW_N = PINS.filter(function (p) { return p.nw; }).length;
   var DMIN = DATED.length ? Math.min.apply(null, DATED.map(function (p) { return p.n; })) : 0;
   var DMAX = DATED.length ? Math.max.apply(null, DATED.map(function (p) { return p.n; })) : 0;
+  var REF_N = dnum("2026-12-28");  // build reference date, same basis as marker recency colours
 
   // ---------- state ----------
   var S = {view: "map", date: DMAX, win: 0, speed: 3, newOnly: false, corr: false, zone: false, q: "", theme: "system"};
@@ -2131,10 +2188,13 @@ document.addEventListener("DOMContentLoaded", function () {
     document.documentElement.style.colorScheme = d ? "dark" : "light";
     tiles.forEach(function (l) { swapTile(l, d); });
     swapTile(tlTiles, d);
-    var sel = $("theme-select");
-    if (sel) sel.value = S.theme;
+    var seg = $("theme-seg");
+    if (seg) Array.prototype.forEach.call(seg.querySelectorAll("button[data-theme]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-theme") === S.theme ? "true" : "false");
+    });
     if (tl) drawHist();
     if (S.view === "analytics") renderAnalytics();
+    refreshRail();
   }
   function setTheme(t, persist) {
     S.theme = validTheme(t) ? t : "system";
@@ -2220,7 +2280,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function matching() { return PINS.filter(pass).length; }
   // ---------- view fitting (audit 21.11 Phase 1) ----------
   function corrBounds() { return L.polygon(CORR.shape).getBounds(); }
-  function zoneCircle() { return L.circle([CORR.zone.lat, CORR.zone.lon], {radius: CORR.zone.r, color: "#c05621", weight: 1.5, fillColor: "#c05621", fillOpacity: 0.06, dashArray: "6 4", interactive: false}); }
+  function zoneCircle() { return L.circle([CORR.zone.lat, CORR.zone.lon], {radius: CORR.zone.r, color: "#4fb3d9", weight: 1.5, fillColor: "#4fb3d9", fillOpacity: 0.05, dashArray: "5 5", interactive: false}); }
   function zoneBounds() { return L.latLng(CORR.zone.lat, CORR.zone.lon).toBounds(2 * CORR.zone.r); }
   function visiblePinLatLngs() {
     var pts = [];
@@ -2239,7 +2299,7 @@ document.addEventListener("DOMContentLoaded", function () {
     mainMap.invalidateSize();
     var pad = {padding: [16, 16]};
     if (S.zone) { mainMap.fitBounds(zoneBounds(), pad); lastFit = "zone"; }
-    else if (S.corr) { mainMap.fitBounds(corrBounds(), pad); lastFit = "corridor"; }
+    else if (S.corr) { var cpad = mainMap.getSize().x < 700 ? {padding: [6, 6]} : pad; mainMap.fitBounds(corrBounds(), cpad); lastFit = "corridor"; }
     else {
       var pts = visiblePinLatLngs();
       if (!pts.length) return null;
@@ -2273,7 +2333,67 @@ document.addEventListener("DOMContentLoaded", function () {
     if (sb && fold(sb.value).trim() !== S.q) sb.value = S.q;
     $("tb-status").textContent = mc.total + " incidents on map \u00b7 " + matching() + "/" + PINS.length +
       " match filters (age layers also apply)";
+    refreshRail();
     return mc;
+  }
+  function refreshRail() {
+    var r7 = 0, r30 = 0, r90 = 0, r180 = 0, r365 = 0, old = 0;
+    var vis = [];
+    var dk = isDark();
+    var recCol = function (age) {
+      if (age <= 7) return dk ? "#ff5a4f" : "#d9382e";
+      if (age <= 30) return dk ? "#f2a541" : "#c86d10";
+      if (age <= 90) return dk ? "#d9c27a" : "#9c7c16";
+      if (age <= 180) return dk ? "#6fa8a0" : "#2d7d74";
+      if (age <= 365) return dk ? "#4f7fa8" : "#2b5d8c";
+      return dk ? "#8c87b8" : "#635c99";
+    };
+    PINS.forEach(function (p) {
+      if (!pass(p)) return;
+      var age = p.n !== null ? Math.max(0, REF_N - p.n) : 9999;
+      if (age <= 7) r7++; else if (age <= 30) r30++; else if (age <= 90) r90++;
+      else if (age <= 180) r180++; else if (age <= 365) r365++; else old++;
+      vis.push({p: p, age: age});
+    });
+    var set = function (id, v) { var el = $(id); if (el) el.textContent = String(v); };
+    set("rc-r7", r7); set("rc-r30", r30); set("rc-r90", r90); set("rc-r180", r180); set("rc-r365", r365); set("rc-old", old);
+    var mcPeek = mainCounts(); set("rail-peek-counts", mcPeek.total + " on map · " + PINS.length + " incidents");
+    var sp = $("rail-spark");
+    if (sp) {
+      var W = 26, wk = new Array(W).fill(0);
+      vis.forEach(function (x) { var w = Math.floor(x.age / 7); if (w >= 0 && w < W) wk[W - 1 - w]++; });
+      var mx = Math.max.apply(null, wk.concat([1])), bw = 280 / W;
+      var cNorm = dk ? "#3f7f9c" : "#0e7490", cHi = dk ? "#ff5a4f" : "#d9382e", cLine = dk ? "#2c3c4e" : "#cbd5e1";
+      sp.innerHTML = wk.map(function (v, i) {
+        var h = Math.round(v / mx * 40);
+        return '<rect x="' + (i * bw + 1) + '" y="' + (44 - h) + '" width="' + Math.max(2, bw - 2) + '" height="' + h +
+          '" fill="' + (i >= W - 4 ? cHi : cNorm) + '" opacity="' + (i >= W - 4 ? "0.95" : "0.82") + '"/>';
+      }).join("") + '<line x1="0" y1="44.5" x2="280" y2="44.5" stroke="' + cLine + '"/>';
+    }
+    var rt = $("rail-types");
+    if (rt) {
+      var tc = {}; vis.forEach(function (x) { tc[x.p.c] = (tc[x.p.c] || 0) + 1; });
+      var tl = Object.keys(tc).sort(function (a, b) { return tc[b] - tc[a]; }).slice(0, 7);
+      var tmax = tl.length ? tc[tl[0]] : 1;
+      rt.innerHTML = tl.map(function (c) {
+        var hi = (c === "skull" || c === "gun" || c === "knife" || c === "explosion" || c === "bomb");
+        return '<div class="rail-bar-row"><span class="rail-bar-lab">' + esc(CAT_BY[c] ? CAT_BY[c].label : c) +
+          '</span><span class="rail-bar-track"><i class="' + (hi ? "hi" : "") + '" style="width:' + Math.round(tc[c] / tmax * 100) + '%"></i></span>' +
+          '<span class="rail-val">' + tc[c] + '</span></div>';
+      }).join("") || '<div class="rail-note">No matching incidents.</div>';
+    }
+    var rl = $("rail-latest");
+    if (rl) {
+      var latest = vis.slice().sort(function (a, b) { return a.age - b.age; }).slice(0, 4);
+      rl.innerHTML = latest.map(function (x) {
+        var p = x.p, parts = String(p.t || "").split(" — ");
+        var dt = p.d ? (p.d.slice(8, 10) + "." + p.d.slice(5, 7)) : "";
+        var lbl = CAT_BY[p.c] ? CAT_BY[p.c].label : p.c;
+        return '<div class="rail-item"><span class="rail-date">' + esc(dt) +
+          '</span><span class="rail-m" style="background:' + recCol(x.age) + '"></span><span class="rail-tx">' +
+          esc(parts[0]) + '<small>' + esc((parts[1] || p.b || "") + " · " + lbl) + '</small></span></div>';
+      }).join("") || '<div class="rail-note">No matching incidents.</div>';
+    }
   }
   function onFilterChange() {
     applyMain();
@@ -2288,8 +2408,10 @@ document.addEventListener("DOMContentLoaded", function () {
       var row = document.createElement("label");
       row.className = "btf-row";
       row.id = "btf-row-" + c.id;
+      var sv = (c.id === "skull" || c.id === "gun" || c.id === "knife" || c.id === "explosion" || c.id === "bomb") ? 3 :
+        (c.id === "mask" || c.id === "people-robbery" || c.id === "fire" || c.id === "warning" || c.id === "car-burst") ? 2 : 1;
       row.innerHTML = '<input type="checkbox" id="btf-cb-' + c.id + '" checked>' +
-        '<span class="btf-ico" style="background:' + c.color + '"><i class="fas fa-' + c.id + '"></i></span>' +
+        '<span class="btf-ico"><span class="btf-dot sev-' + sv + '"></span></span>' +
         '<span class="btf-label">' + esc(c.label) + '</span>' +
         '<span class="btf-cnt" id="btf-cnt-' + c.id + '"></span>';
       list.appendChild(row);
@@ -2344,11 +2466,14 @@ document.addEventListener("DOMContentLoaded", function () {
     tlZones = zonesLayer();
     DATED.forEach(function (p) {
       var c = CAT_BY[p.c];
+      var sv = (p.c === "skull" || p.c === "gun" || p.c === "knife" || p.c === "explosion" || p.c === "bomb") ? 3 :
+        (p.c === "mask" || p.c === "people-robbery" || p.c === "fire" || p.c === "warning" || p.c === "car-burst") ? 2 : 1;
+      var sz = sv === 3 ? 16 : (sv === 2 ? 12 : 9);
       var icon = L.divIcon({
         className: "tl-pin-wrap",
-        html: '<div class="tl-pin' + (p.a ? " tl-approx" : "") + (p.nw ? " tl-new" : "") +
-          '" style="background:' + c.color + '"><i class="fas fa-' + c.id + '"></i></div>',
-        iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10]
+        html: '<div class="tl-pin sev-' + sv + (p.a ? " tl-approx" : "") + (p.nw ? " tl-new" : "") +
+          '" style="background:' + c.color + ';border-color:' + (p.a ? c.color : 'rgba(15,23,42,.85)') + '"></div>',
+        iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2], popupAnchor: [0, -sz / 2]
       });
       p.mk = L.marker([p.la, p.lo], {icon: icon, opacity: 0, keyboard: false});
       p.mk.bindPopup(popupFor(p), {maxWidth: 320});
@@ -2516,8 +2641,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var bw = Math.max(70, W - lab - txt - 8), mx = 1, exp = ld.total / 8;
     ld.phases.forEach(function (ph) { if (ph.count > mx) mx = ph.count; });
     if (exp > mx) mx = exp;
-    var cTrack = dk ? "#232831" : "#edf2f7", cBar = dk ? "#63b3ed" : "#1a365d",
-      cFull = dk ? "#90cdf4" : "#2b6cb0", cRef = dk ? "#a0aec0" : "#718096", out = [];
+    var cTrack = dk ? "#151d26" : "#e2e8f0", cBar = dk ? "#2f6a87" : "#0e7490",
+      cFull = dk ? "#4fb3d9" : "#0f2940", cRef = dk ? "#f2a541" : "#b45309", out = [];
     ld.phases.forEach(function (ph, i) {
       var y = top + i * rh, cy = y + rh / 2, barW = ld.total ? (bw * ph.count / mx) : 0;
       var sign = ph.diff > 0 ? "+" : "";
@@ -2553,8 +2678,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function weekdayIdx(n) { return (n + 3) % 7; }  // 0 = Monday
   function ramp(t, dk) {
-    var a = dk ? [31, 41, 55] : [241, 245, 249], b = dk ? [99, 179, 237] : [26, 54, 93];
-    return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(",") + ")";
+    if (t <= 0) return dk ? "#131b24" : "#f1f5f9";
+    var a = dk ? [22, 42, 58] : [207, 238, 247], b = dk ? [95, 195, 228] : [14, 116, 144];
+    return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }).join(",") + ")";
   }
   function heatData() {
     var grid = [], i, notime = 0, total = 0;
@@ -2618,15 +2744,15 @@ document.addEventListener("DOMContentLoaded", function () {
     // borough x month grid: sticky borough labels | scrollable month cells | totals
     var bd = boroData(), bbox = $("an-boro-box"), BW = Math.max(300, bbox.clientWidth || 600);
     var nm = bd.months.length, narrow = BW < 600, fs = narrow ? 11 : 12;
-    var lab = narrow ? 102 : Math.min(200, Math.round(BW * 0.24)), tw = narrow ? 28 : 34, rh = 24, top = 2, mlh = 46, bmax = 1;
+    var lab = narrow ? 112 : Math.min(200, Math.round(BW * 0.24)), tw = narrow ? 28 : 34, rh = 24, top = 2, mlh = 46, bmax = 1;
     var avail = BW - lab - tw, cw2 = Math.max(narrow ? 13.5 : 18, (avail - 1) / Math.max(1, nm)), GW = nm * cw2;
     var nr = bd.rows.length, GH = nr * rh, H = top + GH + mlh;
     var SHORT = {"Charlottenburg-Wilmersdorf": "Charl.-Wilmersd.", "Friedrichshain-Kreuzberg": "F\u2019hain-Kreuzb.",
       "Tempelhof-Sch\u00f6neberg": "Tempelh.-Sch\u00f6neb.", "Marzahn-Hellersdorf": "Marzahn-Hellersd.",
       "Steglitz-Zehlendorf": "Steglitz-Zehl.", "Treptow-K\u00f6penick": "Treptow-K\u00f6pen.", "Other / unknown": "Other/unknown"};
     bd.rows.forEach(function (r) { r.c.forEach(function (v) { if (v > bmax) bmax = v; }); });
-    var bar = dk ? "#63b3ed" : "#1a365d", gridc = dk ? "#4f5b6b" : "#b9c3cf", yearc = dk ? "#a0aec0" : "#5a6676",
-      shade = dk ? "rgba(255,255,255,0.05)" : "rgba(26,54,93,0.055)";
+    var bar = dk ? "#4fb3d9" : "#0e7490", gridc = dk ? "#223040" : "#cbd5e1",
+      shade = dk ? "#131b24" : "#f8fafc", yearc = dk ? "#4fb3d9" : "#64748b";
     function mlab(mm) { return MON[mm[1]] + " \u2019" + String(mm[0]).slice(2); }
     var o2 = [], oL = [], oT = [], mi, ri;
     for (mi = 0; mi < nm; mi++) if (Math.floor(bd.months[mi][1] / 3) % 2 === 1)
@@ -2774,9 +2900,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var sync = function () {
       b.setAttribute("aria-expanded", d.open ? "true" : "false");
       b.textContent = d.open ? "Hide legend" : "Legend";
+      document.body.classList.toggle("berlin-sheet-open", !!d.open);
+      var pk = $("berlin-sheet-peek");
+      if (pk) pk.setAttribute("aria-expanded", d.open ? "true" : "false");
       if (mainMap) setTimeout(function () { mainMap.invalidateSize(); }, 0);
     };
     b.addEventListener("click", function () { d.open = !d.open; sync(); });
+    var peek = $("berlin-sheet-peek");
+    if (peek) peek.addEventListener("click", function () { d.open = true; sync(); });
     d.addEventListener("toggle", sync);
     sync();
   }
@@ -2784,12 +2915,18 @@ document.addEventListener("DOMContentLoaded", function () {
   function init() {
     if (typeof L === "undefined") return;
     findMain();
-    var tb = $("berlin-toolbar"), tv = $("berlin-tl-view"), av = $("berlin-an-view");
+    var tb = $("berlin-toolbar"), tv = $("berlin-tl-view"), av = $("berlin-an-view"), lg = $("berlin-legend-slot");
     if (mainMap && mainMap._container && mainMap._container.parentNode) {
-      var md = mainMap._container;
-      md.parentNode.insertBefore(tb, md);
-      md.parentNode.insertBefore(tv, md.nextSibling);
-      md.parentNode.insertBefore(av, tv.nextSibling);
+      var md = mainMap._container, par = md.parentNode;
+      var stage = document.createElement("div");
+      stage.id = "berlin-map-stage";
+      par.insertBefore(tb, md);
+      par.insertBefore(stage, md);
+      stage.appendChild(md);
+      if (lg) stage.appendChild(lg);
+      par.insertBefore(tv, stage.nextSibling);
+      par.insertBefore(av, tv.nextSibling);
+      setTimeout(function () { mainMap.invalidateSize(); }, 0);
     }
     groups.forEach(function (g) { g.eachLayer(markNew); });
     buildPanel();
@@ -2812,7 +2949,9 @@ document.addEventListener("DOMContentLoaded", function () {
     $("btn-link").addEventListener("click", copyLink);
     $("tl-speed").addEventListener("change", function (e) { S.speed = +e.target.value; writeHash(); });
     $("tl-mode").addEventListener("change", function (e) { S.win = +e.target.value; renderTL(); drawHist(); writeHash(); });
-    $("theme-select").addEventListener("change", function (e) { setTheme(e.target.value, true); });
+    Array.prototype.forEach.call(document.querySelectorAll("#theme-seg button[data-theme]"), function (b) {
+      b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme"), true); });
+    });
     $("btn-view-map").addEventListener("click", function () { setView("map"); });
     $("btn-view-tl").addEventListener("click", function () { setView("timeline"); });
     $("btn-view-an").addEventListener("click", function () { setView("analytics"); });
@@ -2992,12 +3131,31 @@ document.addEventListener("DOMContentLoaded", function () {
     guardLinks(c);
     var h = map.getSize().y, avail = Math.max(150, Math.round(h - topBand(map) - 70));
     if (!pop.options.maxHeight || pop.options.maxHeight > avail) { pop.options.maxHeight = avail; pop.update(); }
-    var fit = function () {
+    var fit = function (allowX) {
       if (!map.hasLayer(pop)) return;
       var mr = map._container.getBoundingClientRect(), pr = c.getBoundingClientRect();
-      var need = (mr.top + topBand(map, pr) + 8) - pr.top;
+      var need = (mr.top + topBand(map, pr) + 14) - pr.top;
       if (need > 0) map.panBy([0, -Math.ceil(need)], {animate: false});
-      // the colour scale (bottom right) steps aside when it would cover the popup
+      if (allowX) {
+        var prL = c.getBoundingClientRect(), pushX = 0;
+        Array.prototype.forEach.call(map._container.querySelectorAll(".leaflet-top.leaflet-left .leaflet-control"), function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.width && r.height && r.bottom > prL.top && r.top < prL.bottom && r.right > prL.left && r.left < prL.right)
+            pushX = Math.max(pushX, r.right - prL.left + 10);
+        });
+        if (pushX > 0) map.panBy([-Math.ceil(pushX), 0], {animate: false});
+        var pr2 = c.getBoundingClientRect(), mr2 = map._container.getBoundingClientRect();
+        if (pr2.right > mr2.right - 8) {
+          var down = 0;
+          Array.prototype.forEach.call(map._container.querySelectorAll(".leaflet-top.leaflet-left .leaflet-control"), function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.width && r.height && r.bottom > pr2.top && r.top < pr2.bottom && r.right > pr2.left && r.left < pr2.right)
+              down = Math.max(down, r.bottom - pr2.top + 8);
+          });
+          var shift = Math.ceil(pr2.right - (mr2.right - 8));
+          map.panBy([shift, down > 0 ? -Math.ceil(down) : 0], {animate: false});
+        }
+      }
       var cb = map._container.querySelector(".berlin-colorbar"), r2 = c.getBoundingClientRect(), hit = false;
       if (cb && !cb.hidden) {
         var q = cb.getBoundingClientRect();
@@ -3005,8 +3163,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       if (hit) L.DomUtil.addClass(map._container, "berlin-cb-hidden");
     };
-    setTimeout(fit, 0);
-    setTimeout(fit, 320);  // after Leaflet's own autopan animation
+    setTimeout(function () { fit(false); }, 0);
+    setTimeout(function () { fit(true); }, 320);
+    setTimeout(function () { fit(true); }, 460);
   }
   function hookMap(map) {
     if (map._berlinP2) return;
